@@ -91,8 +91,8 @@ export default function Hero() {
       });
       gsap.set(videoEl, { scale: 1, force3D: true });
       gsap.set(historyLayer, { opacity: 0, y: 0 });
-      gsap.set(glob, { xPercent: 28, opacity: 0, force3D: true });
-      gsap.set(city, { yPercent: 32, opacity: 0, force3D: true });
+      gsap.set(glob, { xPercent: 55, opacity: 0, force3D: true });
+      gsap.set(city, { yPercent: 60, opacity: 0, force3D: true });
       gsap.set(heading, { x: -36, opacity: 0, force3D: true });
       gsap.set(leftTimeline, { x: -72, opacity: 0, force3D: true });
       gsap.set(rightTimeline, { x: 72, opacity: 0, force3D: true });
@@ -160,11 +160,11 @@ export default function Hero() {
         .to(
           glob,
           {
-            xPercent: 0,
+            xPercent: 6,
             opacity: 1,
             force3D: true,
             ease: "power2.out",
-            duration: 0.28,
+            duration: 0.45,
           },
           "<+0.02"
         )
@@ -175,7 +175,7 @@ export default function Hero() {
             opacity: 1,
             force3D: true,
             ease: "power2.out",
-            duration: 0.28,
+            duration: 0.45,
           },
           "<+0.04"
         )
@@ -211,6 +211,26 @@ export default function Hero() {
             duration: 0.28,
           },
           ">"
+        )
+        .to(
+          glob,
+          {
+            xPercent: -6,
+            force3D: true,
+            ease: "none",
+            duration: 0.28,
+          },
+          "<"
+        )
+        .to(
+          city,
+          {
+            yPercent: -10,
+            force3D: true,
+            ease: "none",
+            duration: 0.28,
+          },
+          "<"
         );
     }, sectionRef);
 

@@ -26,7 +26,7 @@ export default function HistoryAndTechnology({
     <div
       ref={containerRef}
       id="history"
-      className="relative flex min-h-[165vh] w-full flex-col justify-between overflow-hidden bg-[#f5f1ec] text-[#1f1f1f]"
+      className="relative flex min-h-[138vh] w-full flex-col justify-between overflow-hidden bg-[#f5f1ec] text-[#1f1f1f]"
     >
       {/* Right-Side Globe Background */}
       <div
@@ -48,7 +48,7 @@ export default function HistoryAndTechnology({
       <div
         ref={cityRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-30 select-none will-change-transform"
+        className="pointer-events-none absolute inset-x-0 -bottom-[8%] z-30 select-none will-change-transform"
       >
         <Image
           src="/History&technology/Tokio_city.webp"
@@ -121,8 +121,8 @@ export default function HistoryAndTechnology({
         </div>
       </div>
 
-      {/* Lower Spacer so Full City Skyline Reveals on Scroll */}
-      <div className="h-[65vh] w-full shrink-0" aria-hidden="true" />
+      {/* Lower Spacer so Full City Skyline Reveals Higher on Scroll */}
+      <div className="h-[38vh] w-full shrink-0" aria-hidden="true" />
     </div>
   );
 }
