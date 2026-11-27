@@ -130,7 +130,7 @@ export default function Products() {
       id="products"
       className="relative w-full overflow-hidden bg-[#030611] py-10 sm:py-15 text-white"
     >
-      <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
+      <div className="mx-auto max-w-360 px-6 sm:px-10 lg:px-14">
         {/* Top Header Row */}
         <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
           <h2 className="text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.08] tracking-tight text-white">
@@ -140,7 +140,7 @@ export default function Products() {
           </h2>
 
           <div className="flex flex-col items-start gap-6 lg:items-end">
-            <p className="max-w-[390px] text-[12px] sm:text-[13px] leading-[1.6] text-zinc-300 lg:text-right">
+            <p className="max-w-97.5 text-[12px] sm:text-[13px] leading-[1.6] text-zinc-300 lg:text-right">
               From everyday performance wear to specialised cooling accessories,
               discover a collection designed to make time spent in the heat more
               comfortable
@@ -196,7 +196,7 @@ export default function Products() {
                 className="group inline-flex h-10 items-center gap-3 border border-white/15 border-l-2 border-l-[#dc2626] bg-[#0d111d] px-5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:border-white/30 hover:bg-[#141a2b]"
               >
                 <span>VIEW ALL PRODUCTS</span>
-                <span className="inline-flex h-4 w-4 items-center justify-center rounded-[2px] bg-gradient-to-br from-white via-sky-200 to-sky-400 text-[#0c1626] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                <span className="inline-flex h-4 w-4 items-center justify-center rounded-xs bg-gradient-to-br from-white via-sky-200 to-sky-400 text-[#0c1626] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   <svg
                     className="h-3 w-3"
                     viewBox="0 0 16 16"
@@ -263,7 +263,7 @@ export default function Products() {
               onResize={(swiper) => {
                 syncStaggerWave(swiper, 0);
               }}
-              className="!pb-10"
+              className="pb-10!"
             >
               {SLIDES.map((product, index) => (
                 <SwiperSlide key={`${product.id}-${index}`}>
@@ -272,7 +272,7 @@ export default function Products() {
                     className="group flex flex-col will-change-transform"
                   >
                     {/* Product Image Card */}
-                    <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#0c1220]">
+                    <div className="relative aspect-3/4 w-full overflow-hidden bg-[#0c1220]">
                       <Image
                         src={product.image}
                         alt={product.title}

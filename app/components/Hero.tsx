@@ -289,6 +289,12 @@ export default function Hero() {
         ref={heroUiRef}
         className="relative z-40 flex h-full w-full flex-col pt-[94px]"
       >
+        {/* Left-Side Red Atmospheric Gradient */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 top-[29px] -z-10 bg-[linear-gradient(90deg,rgba(153,27,27,0.62)_0%,rgba(127,29,29,0.28)_22%,rgba(69,10,10,0.08)_42%,transparent_62%)]"
+        />
+
         <Navbar />
 
         {/* Sub-Navbar Tagline Strip */}
