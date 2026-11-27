@@ -120,29 +120,43 @@ export default function ScientificPerformance() {
       if (cards.length < 2) return;
 
       // Keep card 0 visible; position cards 1..N below the viewport on GPU layers
+      gsap.set(cards, { force3D: true });
       gsap.set(cards.slice(1), { yPercent: 100, force3D: true });
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: stage,
           start: "top 24px",
-          end: () => `+=${(cards.length - 1) * 520}`,
+          end: () => `+=${(cards.length - 1) * 720}`,
           pin: true,
           pinSpacing: true,
-          scrub: 0.35,
+          scrub: 0.9,
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },
       });
 
-      cards.slice(1).forEach((card) => {
+      cards.slice(1).forEach((card, i) => {
+        const prevCard = cards[i];
         tl.to(card, {
           yPercent: 0,
           force3D: true,
-          ease: "none",
+          ease: "power1.inOut",
           duration: 1,
-        });
+        }).to(
+          prevCard,
+          {
+            scale: 0.96,
+            opacity: 0.6,
+            force3D: true,
+            ease: "power1.inOut",
+            duration: 1,
+          },
+          "<"
+        );
       });
+
+      requestAnimationFrame(() => ScrollTrigger.refresh());
     }, stageRef);
 
     return () => ctx.revert();
@@ -206,8 +220,8 @@ export default function ScientificPerformance() {
               ref={(el) => {
                 cardRefs.current[index] = el;
               }}
-              style={{ zIndex: index + 1 }}
-              className="will-change-transform absolute inset-0 flex flex-col items-center justify-center overflow-hidden px-5 sm:px-10"
+              style={{ zIndex: index + 1, contain: "layout paint" }}
+              className="transform-gpu will-change-transform absolute inset-0 flex flex-col items-center justify-center overflow-hidden px-5 sm:px-10"
             >
               {/* Slide Background Image */}
               <Image

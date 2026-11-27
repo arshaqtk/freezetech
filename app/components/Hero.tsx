@@ -13,6 +13,10 @@ const STORY_PARAGRAPHS = [
   "Inspired by Japanese innovation and driven by the science of cooling, FREEZETECH transforms advanced textile technology into a more comfortable everyday experience.",
   "Through thoughtful engineering and continuous discovery, we bring cooling performance closer to the people who need it — at work, in motion, and in the moments in between.",
   "Designed in cool comfort. Created to move with life, engineered to keep your body balanced when the heat rises.",
+  "In a world that grows warmer, comfort should never stand still.",
+  "Inspired by Japanese innovation and driven by the science of cooling, FREEZETECH transforms advanced textile technology into a more comfortable everyday experience.",
+  "Through thoughtful engineering and continuous discovery, we bring cooling performance closer to the people who need it — at work, in motion, and in the moments in between.",
+  "Designed in cool comfort. Created to move with life, engineered to keep your body balanced when the heat rises.",
 ];
 
 export default function Hero() {
@@ -90,12 +94,15 @@ export default function Hero() {
         force3D: true,
       });
       gsap.set(videoEl, { scale: 1, force3D: true });
+      const timelineLines = section.querySelectorAll("[data-timeline-line]");
+
       gsap.set(historyLayer, { opacity: 0, y: 0 });
       gsap.set(glob, { xPercent: 55, opacity: 0, force3D: true });
       gsap.set(city, { yPercent: 60, opacity: 0, force3D: true });
-      gsap.set(heading, { x: -36, opacity: 0, force3D: true });
-      gsap.set(leftTimeline, { x: -72, opacity: 0, force3D: true });
-      gsap.set(rightTimeline, { x: 72, opacity: 0, force3D: true });
+      gsap.set(heading, { x: -48, opacity: 0, force3D: true });
+      gsap.set(leftTimeline, { x: -160, scale: 0.9, opacity: 0, force3D: true });
+      gsap.set(rightTimeline, { x: 160, scale: 0.9, opacity: 0, force3D: true });
+      gsap.set(timelineLines, { scaleX: 0, force3D: true });
 
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -194,12 +201,23 @@ export default function Hero() {
           [leftTimeline, rightTimeline],
           {
             x: 0,
+            scale: 1,
             opacity: 1,
             force3D: true,
-            ease: "power2.out",
-            duration: 0.26,
+            ease: "power3.out",
+            duration: 0.45,
           },
-          "<+0.02"
+          "<+0.06"
+        )
+        .to(
+          timelineLines,
+          {
+            scaleX: 1,
+            force3D: true,
+            ease: "power2.out",
+            duration: 0.42,
+          },
+          "<+0.05"
         )
         // Phase 3: Scroll History & Technology upward to reveal the full Tokyo skyline
         .to(
@@ -300,17 +318,22 @@ export default function Hero() {
         <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 min-h-0 items-stretch justify-center px-6 sm:px-10 lg:px-14 pb-6">
           <div
             ref={maskRef}
-            className="h-full w-full max-w-[560px] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,black_12%,black_85%,transparent_100%)]"
+            className="h-full w-full max-w-180 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,black_12%,black_90%,transparent_100%)]"
           >
             {/* Starts lower in the viewport on load and scrolls up toward the top */}
             <div
               ref={trackRef}
-              className="will-change-transform space-y-8 pt-[50vh] sm:pt-[54vh] pb-[32vh]"
+              className="font-mono will-change-transform space-y-8 pt-[62vh] sm:pt-[66vh] pb-[32vh]"
             >
               {STORY_PARAGRAPHS.map((paragraph, idx) => (
                 <p
                   key={idx}
-                  className="text-[15px] text-left sm:text-[17px] font-light leading-[1.8] tracking-[0.02em] text-zinc-100 drop-shadow-[0_1px_10px_rgba(0,0,0,0.75)]"
+                  className={`text-[15px] text-left sm:text-[17px] leading-[1.8] tracking-[0.02em] drop-shadow-[0_1px_10px_rgba(0,0,0,0.75)] ${
+                    // idx === 0
+                    //   ? "font-semibold text-white"
+                      // : 
+                      "font-light text-zinc-100"
+                  }`}
                 >
                   {paragraph}
                 </p>

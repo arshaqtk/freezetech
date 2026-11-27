@@ -9,6 +9,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-zen-kaku), "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  --font-mono: var(--font-roboto-mono), monospace;
 }
 
 @media (prefers-color-scheme: dark) {

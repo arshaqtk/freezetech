@@ -89,12 +89,13 @@ export default function HistoryAndTechnology({
               ref={leftTimelineRef}
               className="flex flex-1 items-center gap-3 sm:gap-5 will-change-transform"
             >
-              <span className="shrink-0 text-[48px] sm:text-[84px] lg:text-[118px] xl:text-[134px] font-black leading-none tracking-[-0.03em] text-[#d9261c]">
+              <span className="shrink-0 text-[48px] font-medium sm:text-[84px] lg:text-[118px] xl:text-[134px]  leading-none tracking-[-0.03em] text-[#d9261c]">
                 2025
               </span>
               <span
                 aria-hidden="true"
-                className="h-[3px] flex-1 bg-[#d9261c]"
+                data-timeline-line
+                className="h-[3px] flex-1 origin-right bg-[#d9261c] will-change-transform"
               />
             </div>
 
@@ -111,9 +112,10 @@ export default function HistoryAndTechnology({
             >
               <span
                 aria-hidden="true"
-                className="h-[3px] flex-1 bg-[#d9261c]"
+                data-timeline-line
+                className="h-[3px] flex-1 origin-left bg-[#d9261c] will-change-transform"
               />
-              <span className="shrink-0 text-[48px] sm:text-[84px] lg:text-[118px] xl:text-[134px] font-black leading-none tracking-[-0.03em] text-[#d9261c]">
+              <span className="shrink-0 text-[48px] sm:text-[84px] lg:text-[118px] xl:text-[134px] font-medium leading-none tracking-[-0.03em] text-[#d9261c]">
                 2026
               </span>
             </div>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Zen_Kaku_Gothic_New } from "next/font/google";
+import { Roboto_Mono, Zen_Kaku_Gothic_New } from "next/font/google";
 import "./globals.css";
 import Footer from "./components/Footer";
 
@@ -8,6 +8,13 @@ const zenKaku = Zen_Kaku_Gothic_New({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-zen-kaku",
+});
+
+const robotoMono = Roboto_Mono({
+  weight: ["300", "400", "500", "600", "700"],
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-roboto-mono",
 });
 
 export const metadata: Metadata = {
@@ -19,7 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${zenKaku.variable} ${zenKaku.className} h-full antialiased`}
+      className={`${zenKaku.variable} ${robotoMono.variable} ${zenKaku.className} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#06070a] text-white font-sans">
         {children}
