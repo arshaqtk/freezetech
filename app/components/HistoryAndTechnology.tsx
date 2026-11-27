@@ -32,15 +32,15 @@ export default function HistoryAndTechnology({
       <div
         ref={globRef}
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-[6%] z-0 w-[72%] max-w-[960px] select-none will-change-transform"
+        className="pointer-events-none absolute -right-[26%] sm:-right-[22%] lg:-right-[18%] top-[2%] z-0 w-[130%] sm:w-[118%] lg:w-[105%] max-w-[1760px] select-none will-change-transform"
       >
         <Image
-          src="/History&technology/glob.webp"
+          src="/History&technology/Paper-Cut Asia-Pacific Globe.png"
           alt=""
-          width={960}
-          height={860}
+          width={1760}
+          height={1560}
           unoptimized
-          className="h-auto w-full object-contain object-right-top opacity-45"
+          className="h-auto w-full scale-110 object-contain object-right-top opacity-45"
         />
       </div>
 

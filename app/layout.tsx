@@ -28,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${zenKaku.variable} ${robotoMono.variable} ${zenKaku.className} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#06070a] text-white font-sans">
+      <body className="min-h-full flex flex-col bg-[#f5f0eb] text-white font-sans">
         {children}
         <Footer />
       </body>

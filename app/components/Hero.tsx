@@ -74,7 +74,7 @@ export default function Hero() {
 
     const ctx = gsap.context(() => {
       const getScrollDistance = () =>
-        Math.max(0, track.scrollHeight - mask.clientHeight);
+        Math.max(0, track.scrollHeight - mask.clientHeight * 0.25);
 
       const getTargetClipPath = () => {
         const boxRect = videoBox.getBoundingClientRect();
@@ -109,7 +109,7 @@ export default function Hero() {
           trigger: section,
           start: "top top",
           end: () =>
-            `+=${Math.max(2900, getScrollDistance() * 1.75 + 1950)}`,
+            `+=${Math.max(3200, getScrollDistance() * 1.45 + 1950)}`,
           pin: true,
           pinSpacing: true,
           scrub: 0.75,
@@ -118,12 +118,12 @@ export default function Hero() {
         },
       });
 
-      // Phase 1: Scroll story paragraphs upward over the fullscreen hero video
+      // Phase 1: Scroll all story paragraphs completely through the readable window to the top
       tl.to(track, {
         y: () => -getScrollDistance(),
         force3D: true,
         ease: "none",
-        duration: 0.42,
+        duration: 0.62,
       })
         // Phase 2: Fade out Hero UI and GPU-crop video smoothly into History & Technology slot
         .to(
@@ -148,16 +148,6 @@ export default function Hero() {
           videoBox,
           {
             clipPath: () => getTargetClipPath(),
-            force3D: true,
-            ease: "power3.inOut",
-            duration: 0.5,
-          },
-          "<"
-        )
-        .to(
-          videoEl,
-          {
-            scale: 0.92,
             force3D: true,
             ease: "power3.inOut",
             duration: 0.5,
@@ -279,7 +269,7 @@ export default function Hero() {
       {/* Morphing Video Container (fullscreen below announcement bar -> center card) */}
       <div
         ref={videoBoxRef}
-        className="pointer-events-none absolute left-0 top-[29px] z-30 h-[calc(100%-29px)] w-full overflow-hidden bg-black will-change-[clip-path,transform]"
+        className="pointer-events-none absolute left-0 top-[29px] z-30 h-[calc(100%-29px)] w-full overflow-hidden will-change-[clip-path,transform]"
       >
         <video
           ref={videoElRef}
@@ -318,12 +308,12 @@ export default function Hero() {
         <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 min-h-0 items-stretch justify-center px-6 sm:px-10 lg:px-14 pb-6">
           <div
             ref={maskRef}
-            className="h-full w-full max-w-180 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,black_12%,black_90%,transparent_100%)]"
+            className="h-full w-full max-w-180 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.35)_20%,black_36%,black_56%,rgba(0,0,0,0.35)_72%,rgba(0,0,0,0.15)_90%,transparent_100%)]"
           >
-            {/* Starts lower in the viewport on load and scrolls up toward the top */}
+            {/* Starts hidden below the bottom edge on load and scrolls up into the readable band */}
             <div
               ref={trackRef}
-              className="font-mono will-change-transform space-y-8 pt-[62vh] sm:pt-[66vh] pb-[32vh]"
+              className="font-mono will-change-transform space-y-10 pt-[88vh] pb-[64vh]"
             >
               {STORY_PARAGRAPHS.map((paragraph, idx) => (
                 <p

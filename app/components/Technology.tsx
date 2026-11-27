@@ -106,20 +106,20 @@ export default function Technology() {
 
       {/* Bottom Solid Black Bar Band */}
       <div className="relative z-20 w-full bg-[#04070d] py-10 sm:py-12">
-        <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-14">
+        <div className="mx-auto w-full max-w-360 px-6 sm:px-10 lg:px-14">
           <div className="relative flex flex-col items-center justify-end gap-5 sm:flex-row">
             {/* Centered Thermal Bar */}
             <div
               aria-hidden="true"
-              className="flex h-[12px] w-[180px] items-center justify-center overflow-hidden sm:absolute sm:left-1/2 sm:-translate-x-1/2"
+              className="flex h-8 w-[360px] items-center justify-center overflow-hidden sm:absolute sm:left-1/2 sm:-translate-x-1/2"
             >
               <Image
                 src="/freezetech_white_logo.webp"
                 alt=""
-                width={191}
-                height={2416}
+                width={300}
+                height={2500}
                 unoptimized
-                className="h-[220px] w-auto -rotate-90 object-contain -translate-x-4"
+                className="h-[340px] w-auto -rotate-90 object-contain -translate-x-5"
               />
             </div>
 

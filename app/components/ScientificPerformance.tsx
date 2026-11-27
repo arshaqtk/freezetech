@@ -101,12 +101,12 @@ function StatIcon({ type }: { type: "droplet" | "snowflake" | "globe" }) {
 }
 
 export default function ScientificPerformance() {
-  const stageRef = useRef<HTMLDivElement>(null);
+  const trackWrapperRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage) return;
+    const wrapper = trackWrapperRef.current;
+    if (!wrapper) return;
 
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -120,18 +120,16 @@ export default function ScientificPerformance() {
       if (cards.length < 2) return;
 
       // Keep card 0 visible; position cards 1..N below the viewport on GPU layers
-      gsap.set(cards, { force3D: true });
+      gsap.set(cards, { force3D: true, scale: 1, opacity: 1 });
       gsap.set(cards.slice(1), { yPercent: 100, force3D: true });
 
       const tl = gsap.timeline({
         scrollTrigger: {
-          trigger: stage,
+          trigger: wrapper,
           start: "top 24px",
-          end: () => `+=${(cards.length - 1) * 720}`,
-          pin: true,
-          pinSpacing: true,
-          scrub: 0.9,
-          anticipatePin: 1,
+          end: "bottom bottom",
+          scrub: 0.5,
+          refreshPriority: -1,
           invalidateOnRefresh: true,
         },
       });
@@ -155,9 +153,7 @@ export default function ScientificPerformance() {
           "<"
         );
       });
-
-      requestAnimationFrame(() => ScrollTrigger.refresh());
-    }, stageRef);
+    }, trackWrapperRef);
 
     return () => ctx.revert();
   }, []);
@@ -165,7 +161,7 @@ export default function ScientificPerformance() {
   return (
     <section
       id="technology"
-      className="relative w-full overflow-hidden bg-[#f5f1ec] text-[#1c1c1c] pt-14 pb-12"
+      className="relative w-full overflow-x-clip bg-[#f5f1ec] text-[#1c1c1c] pt-14 pb-12"
     >
       {/* Top-Right Globe Background */}
       <div
@@ -208,12 +204,12 @@ export default function ScientificPerformance() {
         </div>
       </div>
 
-      {/* Pinned Stacked Cards Stage */}
-      <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
-        <div
-          ref={stageRef}
-          className="relative h-[calc(100vh-48px)] min-h-[520px] max-h-[820px] w-full overflow-hidden rounded-lg bg-[#08101a] shadow-2xl"
-        >
+      {/* Sticky Stacked Cards Scroll Track (native sticky prevents pin jump) */}
+      <div
+        ref={trackWrapperRef}
+        className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 h-[320vh]"
+      >
+        <div className="sticky top-6 h-[calc(100vh-48px)] min-h-[520px] max-h-[820px] w-full overflow-hidden rounded-lg bg-[#08101a] shadow-2xl">
           {SLIDES.map((slide, index) => (
             <div
               key={slide.id}

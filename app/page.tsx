@@ -1,6 +1,7 @@
 import Hero from "./components/Hero";
 import ScientificPerformance from "./components/ScientificPerformance";
 import Technology from "./components/Technology";
+import Products from "./components/Products";
 
 export default function Home() {
   return (
@@ -8,6 +9,7 @@ export default function Home() {
       <Hero />
       <ScientificPerformance />
       <Technology />
+      <Products />
     </main>
   );
 }
