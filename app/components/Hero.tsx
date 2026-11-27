@@ -13,10 +13,7 @@ const STORY_PARAGRAPHS = [
   "Inspired by Japanese innovation and driven by the science of cooling, FREEZETECH transforms advanced textile technology into a more comfortable everyday experience.",
   "Through thoughtful engineering and continuous discovery, we bring cooling performance closer to the people who need it — at work, in motion, and in the moments in between.",
   "Designed in cool comfort. Created to move with life, engineered to keep your body balanced when the heat rises.",
-  "In a world that grows warmer, comfort should never stand still.",
-  "Inspired by Japanese innovation and driven by the science of cooling, FREEZETECH transforms advanced textile technology into a more comfortable everyday experience.",
-  "Through thoughtful engineering and continuous discovery, we bring cooling performance closer to the people who need it — at work, in motion, and in the moments in between.",
-  "Designed in cool comfort. Created to move with life, engineered to keep your body balanced when the heat rises.",
+ 
 ];
 
 export default function Hero() {
@@ -74,7 +71,7 @@ export default function Hero() {
 
     const ctx = gsap.context(() => {
       const getScrollDistance = () =>
-        Math.max(0, track.scrollHeight - mask.clientHeight * 0.25);
+        Math.max(0, track.scrollHeight - mask.clientHeight);
 
       const getTargetClipPath = () => {
         const boxRect = videoBox.getBoundingClientRect();
@@ -319,7 +316,7 @@ export default function Hero() {
             {/* Starts hidden below the bottom edge on load and scrolls up into the readable band */}
             <div
               ref={trackRef}
-              className="font-mono will-change-transform space-y-10 pt-[88vh] pb-[64vh]"
+              className="font-mono will-change-transform space-y-10 pt-[88vh] pb-[42vh]"
             >
               {STORY_PARAGRAPHS.map((paragraph, idx) => (
                 <p
