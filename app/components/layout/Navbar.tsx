@@ -127,7 +127,7 @@ export default function Navbar() {
               className="hidden sm:inline-flex items-center gap-2 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-white transition-colors duration-200 hover:text-sky-200 group"
             >
               <span>SHOP NOW</span>
-              <span className="inline-flex h-4 w-4 items-center justify-center rounded-[2px] bg-gradient-to-br from-white via-sky-200 to-sky-400 text-[#0c1626] shadow-[0_0_8px_rgba(125,211,252,0.45)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+              {/* <span className="inline-flex h-4 w-4 items-center justify-center rounded-[2px] bg-gradient-to-br from-white via-sky-200 to-sky-400 text-[#0c1626] shadow-[0_0_8px_rgba(125,211,252,0.45)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                 <svg
                   className="h-3 w-3"
                   viewBox="0 0 16 16"
@@ -140,7 +140,7 @@ export default function Navbar() {
                   <path d="M4.5 11.5L11.5 4.5" />
                   <path d="M5.5 4.5H11.5V10.5" />
                 </svg>
-              </span>
+              </span> */}
             </Link>
 
             {/* Red-Bordered Cart / Bag Button */}

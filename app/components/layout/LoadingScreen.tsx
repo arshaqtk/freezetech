@@ -7,7 +7,7 @@ import gsap from "gsap";
 
 const SHOW_ONCE_PER_SESSION = false; // true = returning visitors skip it
 const SESSION_KEY = "freezetech:loaded";
-const MIN_DURATION = 3.5; // seconds the loader always stays on screen
+const MIN_DURATION = 2; // seconds the loader always stays on screen
 const MAX_WAIT = 12000; // ms, safety net so slow networks never hang
 const VIDEO_SETTLE_MS = 3000; // after "canplay", stop waiting for more buffer
 const TEMP_START = 24; // °C shown at 0%
