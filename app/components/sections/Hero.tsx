@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Navbar from "./Navbar";
+import Navbar from "../layout/Navbar";
 import HistoryAndTechnology from "./HistoryAndTechnology";
 
 gsap.registerPlugin(ScrollTrigger);

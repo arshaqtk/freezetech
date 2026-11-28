@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { Roboto_Mono, Zen_Kaku_Gothic_New } from "next/font/google";
+import { Poppins, Roboto_Mono } from "next/font/google";
 import "./globals.css";
-import Footer from "./components/Footer";
+import Footer from "./components/layout/Footer";
+import LoadingScreen from "./components/layout/LoadingScreen";
 
-const zenKaku = Zen_Kaku_Gothic_New({
-  weight: ["400", "500", "700", "900"],
+const poppins = Poppins({
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-zen-kaku",
+  variable: "--font-poppins",
 });
 
 const robotoMono = Roboto_Mono({
@@ -26,9 +27,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${zenKaku.variable} ${robotoMono.variable} ${zenKaku.className} h-full antialiased`}
+      className={`${poppins.variable} ${robotoMono.variable} ${robotoMono.className} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#f5f0eb] text-white font-sans">
+      <body className="min-h-full flex flex-col bg-[#f5f0eb] text-white font-mono">
+        <LoadingScreen />
         {children}
         <Footer />
       </body>

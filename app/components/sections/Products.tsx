@@ -133,13 +133,13 @@ export default function Products() {
       <div className="mx-auto max-w-360 px-6 sm:px-10 lg:px-14">
         {/* Top Header Row */}
         <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
-          <h2 className="text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.08] tracking-tight text-white">
+          <h2 className=" font-mono text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.08] tracking-tight text-white">
             Engineered
             <br />
             for every move.
           </h2>
 
-          <div className="flex flex-col items-start gap-6 lg:items-end">
+          <div className="flex flex-col items-start gap-6 lg:items-end font-mono">
             <p className="max-w-97.5 text-[12px] sm:text-[13px] leading-[1.6] text-zinc-300 lg:text-right">
               From everyday performance wear to specialised cooling accessories,
               discover a collection designed to make time spent in the heat more
@@ -289,13 +289,13 @@ export default function Products() {
 
                     {/* Card Details */}
                     <div className="mt-4 flex flex-col">
-                      <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-start justify-between gap-3 font-mono">
                         <h3 className="text-[12.5px] font-bold uppercase tracking-[0.06em] text-white">
                           {product.title}
                         </h3>
-                        <span className="shrink-0 text-[13px] font-bold text-white">
+                        {/* <span className="shrink-0 text-[13px] font-bold text-white">
                           {product.price}
-                        </span>
+                        </span> */}
                       </div>
 
                       <div className="mt-2 flex items-start justify-between gap-4">

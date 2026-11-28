@@ -66,7 +66,7 @@ export default function Performance() {
       >
         <Image
           src="/performance/glob.webp"
-          alt=""
+          alt="glob"
           width={1100}
           height={960}
           unoptimized
@@ -179,7 +179,7 @@ export default function Performance() {
               {PERFORMANCE_CARDS.map((card) => (
                 <div
                   key={card.id}
-                  className="h-[360px] w-[85vw] shrink-0 bg-[#0a0f18] sm:h-[420px] sm:w-[520px]"
+                  className="h-90 w-[85vw] shrink-0 bg-[#0a0f18] sm:h-105 sm:w-130"
                 />
               ))}
             </div>
@@ -187,7 +187,7 @@ export default function Performance() {
         </div>
 
       {/* Bottom Scroll Hint */}
-      <div className="relative z-10 mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
+      <div className="relative z-10 mx-auto max-w-360 px-6 sm:px-10 lg:px-14">
         <p className="mt-5 text-[10px] uppercase tracking-[0.18em] text-[#777777]">
           - SWIPE HORIZONTALLY -
         </p>

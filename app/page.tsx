@@ -1,14 +1,14 @@
-import Hero from "./components/Hero";
-import ScientificPerformance from "./components/ScientificPerformance";
-import Technology from "./components/Technology";
-import Products from "./components/Products";
-import Performance from "./components/Performance";
-import RootedAndPartnerships from "./components/RootedAndPartnerships";
-import BusinessPartnerships from "./components/BusinessPartnerships";
+import Hero from "./components/sections/Hero";
+import ScientificPerformance from "./components/sections/ScientificPerformance";
+import Technology from "./components/sections/Technology";
+import Products from "./components/sections/Products";
+import Performance from "./components/sections/Performance";
+import RootedAndPartnerships from "./components/sections/RootedAndPartnerships";
+import BusinessPartnerships from "./components/sections/BusinessPartnerships";
 
 export default function Home() {
   return (
-    <main className="relative flex flex-col bg-[#06070a] text-white">
+    <main className="relative flex flex-col overflow-x-clip bg-[#06070a] text-white">
       <Hero />
       <ScientificPerformance />
       <Technology />

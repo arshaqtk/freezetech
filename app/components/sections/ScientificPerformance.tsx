@@ -4,8 +4,11 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Lenis from "lenis";
 
 gsap.registerPlugin(ScrollTrigger);
+// Stops iOS address-bar show/hide from re-calculating the trigger mid-scroll
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 interface PerformanceSlide {
   id: string;
@@ -113,49 +116,73 @@ export default function ScientificPerformance() {
     ).matches;
     if (prefersReducedMotion) return;
 
+    // Pre-decode every slide image so nothing hitches when a card slides in
+    SLIDES.forEach((s) => {
+      const img = new window.Image();
+      img.src = s.image;
+      img.decode?.().catch(() => {});
+    });
+
+    // --- Smooth wheel scrolling (Lenis) wired into ScrollTrigger ---
+    // If you already run Lenis globally, delete this block and the cleanup
+    // lines for it, and wire your global instance to ScrollTrigger instead.
+    const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+    lenis.on("scroll", ScrollTrigger.update);
+    const tick = (time: number) => lenis.raf(time * 1000);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
+
     const ctx = gsap.context(() => {
       const cards = cardRefs.current.filter(
         (el): el is HTMLDivElement => el !== null
       );
       if (cards.length < 2) return;
 
-      // Keep card 0 visible; position cards 1..N below the viewport on GPU layers
-      gsap.set(cards, { force3D: true, scale: 1, opacity: 1 });
-      gsap.set(cards.slice(1), { yPercent: 100, force3D: true });
+      const dims = cards.map((c) => c.querySelector<HTMLElement>("[data-dim]"));
+      const panels = cards.map((c) =>
+        c.querySelector<HTMLElement>("[data-panel]")
+      );
+
+      // Card 0 stays put; the rest wait below the viewport on GPU layers
+      gsap.set(cards, { force3D: true });
+      gsap.set(cards.slice(1), { yPercent: 100 });
+      gsap.set(panels.slice(1), { y: 40, autoAlpha: 0 });
 
       const tl = gsap.timeline({
+        defaults: { ease: "none" },
         scrollTrigger: {
           trigger: wrapper,
           start: "top 24px",
           end: "bottom bottom",
-          scrub: 0.5,
+          scrub: 1,
           refreshPriority: -1,
           invalidateOnRefresh: true,
         },
       });
 
       cards.slice(1).forEach((card, i) => {
-        const prevCard = cards[i];
-        tl.to(card, {
-          yPercent: 0,
-          force3D: true,
-          ease: "power1.inOut",
-          duration: 1,
-        }).to(
-          prevCard,
-          {
-            scale: 0.96,
-            opacity: 0.6,
-            force3D: true,
-            ease: "power1.inOut",
-            duration: 1,
-          },
-          "<"
-        );
+        const label = `step${i}`;
+        tl.addLabel(label)
+          // incoming card slides up
+          .to(card, { yPercent: 0, duration: 1 }, label)
+          // outgoing card scales back slightly
+          .to(cards[i], { scale: 0.95, duration: 1 }, label)
+          // dim overlay instead of animating opacity on the whole card
+          .to(dims[i], { opacity: 0.55, duration: 1 }, label)
+          // text arrives once the card has mostly landed
+          .to(
+            panels[i + 1],
+            { y: 0, autoAlpha: 1, duration: 0.5, ease: "power2.out" },
+            `${label}+=0.5`
+          );
       });
     }, trackWrapperRef);
 
-    return () => ctx.revert();
+    return () => {
+      gsap.ticker.remove(tick);
+      lenis.destroy();
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -209,7 +236,7 @@ export default function ScientificPerformance() {
         ref={trackWrapperRef}
         className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 h-[320vh]"
       >
-        <div className="sticky top-6 h-[calc(100vh-48px)] min-h-[520px] max-h-[820px] w-full overflow-hidden rounded-lg bg-[#08101a] shadow-2xl">
+        <div className="sticky top-6 h-[calc(100svh-48px)] min-h-[520px] max-h-[820px] w-full overflow-hidden rounded-lg bg-[#08101a] shadow-2xl">
           {SLIDES.map((slide, index) => (
             <div
               key={slide.id}
@@ -225,16 +252,27 @@ export default function ScientificPerformance() {
                 alt={slide.title}
                 fill
                 unoptimized
-                priority
+                sizes="(max-width: 1440px) 100vw, 1440px"
+                priority={index === 0}
+                loading={index === 0 ? undefined : "eager"}
                 className="object-cover object-center"
               />
               <div
                 aria-hidden="true"
                 className="absolute inset-0 bg-black/25"
               />
+              {/* Animated dim overlay (replaces opacity animation on the card) */}
+              <div
+                data-dim
+                aria-hidden="true"
+                className="absolute inset-0 bg-black opacity-0"
+              />
 
-              {/* Centered Frosted Glass Content Card */}
-              <div className="relative z-10 w-full max-w-[520px] border border-white/25 bg-[#0f2230]/45 px-6 py-7 sm:px-8 sm:py-8 backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.35)]">
+              {/* Centered Glass-style Content Card (no backdrop blur = no per-frame re-blur) */}
+              <div
+                data-panel
+                className="relative z-10 w-full max-w-[520px] border border-white/25 bg-[#0f2230]/70 px-6 py-7 sm:px-8 sm:py-8 shadow-[0_8px_32px_rgba(0,0,0,0.35)]"
+              >
                 <div className="flex items-center justify-between gap-4">
                   <h3 className="text-[14px] sm:text-[16px] font-bold uppercase tracking-[0.06em] text-[#e11d1d]">
                     {slide.title}
@@ -257,7 +295,7 @@ export default function ScientificPerformance() {
                   {slide.stats.map((stat) => (
                     <div
                       key={stat.label}
-                      className="flex flex-col items-center justify-center border border-white/15 bg-black/35 px-4 py-4 text-center backdrop-blur-sm"
+                      className="flex flex-col items-center justify-center border border-white/15 bg-black/50 px-4 py-4 text-center"
                     >
                       <StatIcon type={stat.icon} />
                       <p className="mt-2 text-lg sm:text-xl font-bold text-[#e11d1d]">
@@ -292,4 +330,3 @@ export default function ScientificPerformance() {
     </section>
   );
 }
-
