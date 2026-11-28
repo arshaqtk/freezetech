@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Lenis from "lenis";
 import Navbar from "../layout/Navbar";
 import HistoryAndTechnology from "./HistoryAndTechnology";
 
@@ -13,7 +14,6 @@ const STORY_PARAGRAPHS = [
   "Inspired by Japanese innovation and driven by the science of cooling, FREEZETECH transforms advanced textile technology into a more comfortable everyday experience.",
   "Through thoughtful engineering and continuous discovery, we bring cooling performance closer to the people who need it — at work, in motion, and in the moments in between.",
   "Designed in cool comfort. Created to move with life, engineered to keep your body balanced when the heat rises.",
- 
 ];
 
 export default function Hero() {
@@ -30,6 +30,25 @@ export default function Hero() {
   const headingRef = useRef<HTMLDivElement>(null);
   const leftTimelineRef = useRef<HTMLDivElement>(null);
   const rightTimelineRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) return;
+
+    const lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+    lenis.on("scroll", ScrollTrigger.update);
+
+    const raf = (time: number) => lenis.raf(time * 1000);
+    gsap.ticker.add(raf);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      gsap.ticker.remove(raf);
+      lenis.destroy();
+    };
+  }, []);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -102,144 +121,90 @@ export default function Hero() {
       gsap.set(timelineLines, { scaleX: 0, force3D: true });
 
       const tl = gsap.timeline({
+        defaults: { force3D: true },
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: () =>
-            `+=${Math.max(3200, getScrollDistance() * 1.45 + 1950)}`,
+          end: () => `+=${Math.max(3800, getScrollDistance() * 1.6 + 2400)}`,
           pin: true,
           pinSpacing: true,
-          scrub: 0.75,
+          scrub: 0.4,
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },
       });
 
-      // Phase 1: Scroll all story paragraphs completely through the readable window to the top
+      // Phase 1: story text scrolls up
       tl.to(track, {
         y: () => -getScrollDistance(),
-        force3D: true,
         ease: "none",
         duration: 0.62,
       })
-        // Phase 2: Fade out Hero UI and GPU-crop video smoothly into History & Technology slot
-        .to(
-          heroUi,
-          {
-            opacity: 0,
-            ease: "power2.out",
-            duration: 0.12,
-          },
-          ">"
-        )
+        // Phase 2: overlapping morph into History & Technology
+        .addLabel("morph", "-=0.14")
+        .to(heroUi, { opacity: 0, ease: "power1.inOut", duration: 0.22 }, "morph")
         .to(
           historyLayer,
-          {
-            opacity: 1,
-            ease: "power2.out",
-            duration: 0.24,
-          },
-          "<+0.04"
+          { opacity: 1, ease: "power1.inOut", duration: 0.32 },
+          "morph+=0.06"
         )
         .to(
           videoBox,
           {
             clipPath: () => getTargetClipPath(),
-            force3D: true,
-            ease: "power3.inOut",
-            duration: 0.5,
+            ease: "power2.inOut",
+            duration: 0.62,
           },
-          "<"
+          "morph"
         )
         .to(
           glob,
-          {
-            xPercent: 6,
-            opacity: 1,
-            force3D: true,
-            ease: "power2.out",
-            duration: 0.45,
-          },
-          "<+0.02"
+          { xPercent: 6, opacity: 1, ease: "power2.out", duration: 0.62 },
+          "morph+=0.1"
         )
         .to(
           city,
-          {
-            yPercent: 0,
-            opacity: 1,
-            force3D: true,
-            ease: "power2.out",
-            duration: 0.45,
-          },
-          "<+0.04"
+          { yPercent: 0, opacity: 1, ease: "power2.out", duration: 0.62 },
+          "morph+=0.16"
         )
         .to(
           heading,
-          {
-            x: 0,
-            opacity: 1,
-            force3D: true,
-            ease: "power2.out",
-            duration: 0.24,
-          },
-          "<"
+          { x: 0, opacity: 1, ease: "power2.out", duration: 0.36 },
+          "morph+=0.3"
         )
         .to(
           [leftTimeline, rightTimeline],
-          {
-            x: 0,
-            scale: 1,
-            opacity: 1,
-            force3D: true,
-            ease: "power3.out",
-            duration: 0.45,
-          },
-          "<+0.06"
+          { x: 0, scale: 1, opacity: 1, ease: "power2.out", duration: 0.5 },
+          "morph+=0.26"
         )
         .to(
           timelineLines,
-          {
-            scaleX: 1,
-            force3D: true,
-            ease: "power2.out",
-            duration: 0.42,
-          },
-          "<+0.05"
+          { scaleX: 1, ease: "power2.out", duration: 0.45 },
+          "morph+=0.42"
         )
-        // Phase 3: Scroll History & Technology upward to reveal the full Tokyo skyline
+        // Phase 3: overlapping reveal of Tokyo skyline
+        .addLabel("reveal", "-=0.12")
         .to(
           [historyLayer, videoBox],
-          {
-            y: () => -getHistoryScroll(),
-            force3D: true,
-            ease: "none",
-            duration: 0.28,
-          },
-          ">"
+          { y: () => -getHistoryScroll(), ease: "power1.inOut", duration: 0.42 },
+          "reveal"
         )
-        .to(
-          glob,
-          {
-            xPercent: -6,
-            force3D: true,
-            ease: "none",
-            duration: 0.28,
-          },
-          "<"
-        )
-        .to(
-          city,
-          {
-            yPercent: -10,
-            force3D: true,
-            ease: "none",
-            duration: 0.28,
-          },
-          "<"
-        );
+        .to(glob, { xPercent: -6, ease: "none", duration: 0.42 }, "reveal")
+        .to(city, { yPercent: -10, ease: "none", duration: 0.42 }, "reveal");
     }, sectionRef);
 
-    return () => ctx.revert();
+    const handleRefresh = () => ScrollTrigger.refresh();
+    videoEl.play().catch(() => {});
+    if (document.readyState !== "complete") {
+      window.addEventListener("load", handleRefresh, { once: true });
+    }
+    videoEl.addEventListener("loadeddata", handleRefresh, { once: true });
+
+    return () => {
+      window.removeEventListener("load", handleRefresh);
+      videoEl.removeEventListener("loadeddata", handleRefresh);
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -248,7 +213,7 @@ export default function Hero() {
       data-hero-section
       className="relative h-screen w-full overflow-hidden bg-[#f5f1ec]"
     >
-      {/* Destination Layer: History & Technology (145vh tall so skyline reveals on scroll) */}
+      {/* Destination Layer: History & Technology (138vh tall so skyline reveals on scroll) */}
       <div
         ref={historyLayerRef}
         className="absolute inset-x-0 top-0 z-10 will-change-transform"
@@ -266,11 +231,13 @@ export default function Hero() {
       {/* Morphing Video Container (fullscreen below announcement bar -> center card) */}
       <div
         ref={videoBoxRef}
-        className="pointer-events-none absolute left-0 top-[29px] z-30 h-[calc(100%-29px)] w-full overflow-hidden will-change-[clip-path,transform]"
+        style={{ transform: "translateZ(0)" }}
+        className="pointer-events-none absolute left-0 top-[29px] z-30 h-[calc(100%-29px)] w-full overflow-hidden will-change-[clip-path]"
       >
         <video
           ref={videoElRef}
-          className="h-full w-full object-cover will-change-transform"
+          suppressHydrationWarning
+          className="h-full w-full object-cover"
           src="/videos/hero.mp4"
           autoPlay
           loop
@@ -311,22 +278,17 @@ export default function Hero() {
         <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 min-h-0 items-stretch justify-center px-6 sm:px-10 lg:px-14 pb-6">
           <div
             ref={maskRef}
-            className="h-full w-full max-w-180 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.35)_20%,black_36%,black_56%,rgba(0,0,0,0.35)_72%,rgba(0,0,0,0.15)_90%,transparent_100%)]"
+            className="h-full w-full max-w-180 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.35)_20%,black_36%,black_62%,rgba(0,0,0,0.35)_78%,rgba(0,0,0,0.12)_92%,transparent_100%)]"
           >
-            {/* Starts hidden below the bottom edge on load and scrolls up into the readable band */}
+            {/* Initially positioned in the lower third and scrolls up into the spotlight band */}
             <div
               ref={trackRef}
-              className="font-mono will-change-transform space-y-10 pt-[88vh] pb-[42vh]"
+              className="font-mono will-change-transform space-y-10 pt-[58vh] pb-[42vh]"
             >
               {STORY_PARAGRAPHS.map((paragraph, idx) => (
                 <p
                   key={idx}
-                  className={`text-[15px] text-left sm:text-[17px] leading-[1.8] tracking-[0.02em] drop-shadow-[0_1px_10px_rgba(0,0,0,0.75)] ${
-                    // idx === 0
-                    //   ? "font-semibold text-white"
-                      // : 
-                      "font-light text-zinc-100"
-                  }`}
+                  className="text-[15px] text-left sm:text-[17px] font-light leading-[1.8] tracking-[0.02em] text-zinc-100 drop-shadow-[0_1px_10px_rgba(0,0,0,0.75)]"
                 >
                   {paragraph}
                 </p>

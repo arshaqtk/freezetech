@@ -87,6 +87,7 @@ export default function RootedAndPartnerships() {
       {/* Layer 2: Brand Film Video Section (running_2.mp4 in loop) */}
       <div className="relative z-20 h-[500px] sm:h-[600px] lg:h-[680px] w-full overflow-hidden bg-[#060911]">
         <video
+          suppressHydrationWarning
           className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
           src="/videos/running_2.mp4"
           autoPlay

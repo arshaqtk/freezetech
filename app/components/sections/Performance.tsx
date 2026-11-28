@@ -22,7 +22,7 @@ const PERFORMANCE_CARDS: PerformanceCard[] = [
     title: "Workwear & Industry",
     description:
       "Cooling built into the workday. Heat-stress relief for sites, factories & logistics.",
-    image: "/performance/app-work.jpg.png",
+    image: "/performance/app-work.webp",
   },
   {
     id: "sports-fitness",
@@ -30,7 +30,7 @@ const PERFORMANCE_CARDS: PerformanceCard[] = [
     title: "Sports & Fitness",
     description:
       "Train harder when others fade. Race-day cooling for runners, cyclists & teams.",
-    image: "/performance/app-sport.jpg.png",
+    image: "/performance/app-sport.webp",
   },
   {
     id: "outdoor-adventure",
@@ -38,7 +38,7 @@ const PERFORMANCE_CARDS: PerformanceCard[] = [
     title: "Outdoor & Adventure",
     description:
       "UPF protection and moisture-activated cool on trails, rides and expeditions.",
-    image: "/performance/article.relative.png",
+    image: "/performance/article.relative.webp",
   },
 ];
 
@@ -70,7 +70,7 @@ export default function Performance() {
           width={1100}
           height={960}
           unoptimized
-          className="h-auto w-full object-contain object-right-top opacity-45"
+          className="h-auto w-full object-contain object-right-top opacity-30"
         />
       </div>
 

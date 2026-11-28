@@ -1,7 +1,12 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const TECH_FEATURES = [
   {
@@ -25,6 +30,45 @@ const TECH_FEATURES = [
 ] as const;
 
 export default function Technology() {
+  const cardsGroupRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  useEffect(() => {
+    const group = cardsGroupRef.current;
+    if (!group) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      const cards = cardRefs.current.filter(
+        (el): el is HTMLDivElement => el !== null
+      );
+      if (cards.length === 0) return;
+
+      gsap.set(cards, { opacity: 0, y: 28, scale: 0.94, force3D: true });
+
+      gsap.to(cards, {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        duration: 0.55,
+        stagger: 0.18,
+        ease: "back.out(1.4)",
+        force3D: true,
+        scrollTrigger: {
+          trigger: group,
+          start: "top 82%",
+          once: true,
+        },
+      });
+    }, cardsGroupRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
       id="technology-showcase"
@@ -56,6 +100,7 @@ export default function Technology() {
       <div className="relative flex min-h-[540px] sm:min-h-[640px] lg:min-h-[700px] w-full items-end overflow-hidden">
         {/* Looping Background Video */}
         <video
+          suppressHydrationWarning
           className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
           src="/videos/running.mp4"
           autoPlay
@@ -78,7 +123,7 @@ export default function Technology() {
 
         {/* Left-Side Feature Cards */}
         <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 pt-24 pb-8 sm:px-10 sm:pt-32 sm:pb-10 lg:px-14">
-          <div className="w-full space-y-3.5">
+          <div ref={cardsGroupRef} className="w-full space-y-3.5">
             {TECH_FEATURES.map((item, idx) => {
               const widthClass =
                 idx === 0
@@ -89,7 +134,10 @@ export default function Technology() {
               return (
                 <div
                   key={item.title}
-                  className={`w-full ${widthClass} border border-white/20 bg-[#0b1824]/40 px-5 py-4 backdrop-blur-md transition-colors duration-200 hover:border-[#b91c1c] hover:bg-[#b91c1c]/20`}
+                  ref={(el) => {
+                    cardRefs.current[idx] = el;
+                  }}
+                  className={`will-change-transform w-full ${widthClass} border border-white/20 bg-[#0b1824]/40 px-5 py-4 backdrop-blur-md transition-colors duration-200 hover:border-[#b91c1c] hover:bg-[#b91c1c]/20`}
                 >
                   <h3 className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.1em] text-white">
                     {item.title}

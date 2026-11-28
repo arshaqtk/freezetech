@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#04070d" />
+  <text
+    x="32"
+    y="35"
+    text-anchor="middle"
+    fill="#ffffff"
+    font-family="Arial, Helvetica, sans-serif"
+    font-size="26"
+    font-weight="800"
+    letter-spacing="1.5"
+  >
+    FT
+  </text>
+  <defs>
+    <linearGradient id="ft-thermal" x1="12" y1="0" x2="52" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c0231a" />
+      <stop offset="50%" stop-color="#edf5f9" />
+      <stop offset="100%" stop-color="#417fc3" />
+    </linearGradient>
+  </defs>
+  <path
+    d="M14.5 44H52L50.2 49H14.5A2.5 2.5 0 0 1 14.5 44Z"
+    fill="url(#ft-thermal)"
+  />
+</svg>
+

@@ -30,7 +30,7 @@ const PRODUCTS: ProductItem[] = [
       "Performance cooling baselayer with moisture-activated cooling comfort.",
     rating: "4.8",
     reviews: 412,
-    image: "/product/product-tee2.png.png",
+    image: "/product/product-tee2.webp",
   },
   {
     id: "long-sleeve-cooling-tops",
@@ -41,7 +41,7 @@ const PRODUCTS: ProductItem[] = [
       "Everyday performance tee that switches on active cooling in motion.",
     rating: "4.7",
     reviews: 286,
-    image: "/product/product-longsleeve2.png.png",
+    image: "/product/product-longsleeve2.webp",
   },
   {
     id: "cooling-arm-sleeves",
@@ -52,7 +52,7 @@ const PRODUCTS: ProductItem[] = [
       "Outdoor performance sleeves with UPF protection and breathable stretch.",
     rating: "4.9",
     reviews: 530,
-    image: "/product/product-sleeves2.png.png",
+    image: "/product/product-sleeves2.webp",
   },
   {
     id: "performance-accessories",
@@ -63,7 +63,7 @@ const PRODUCTS: ProductItem[] = [
       "Performance essentials: cooling towel, arm sleeves, and breathable cap.",
     rating: "4.8",
     reviews: 178,
-    image: "/product/product-accessories.png.png",
+    image: "/product/product-accessories.webp",
   },
 ];
 
