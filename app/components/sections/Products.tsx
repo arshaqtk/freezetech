@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Mousewheel, Navigation } from "swiper/modules";
+import { Autoplay, Mousewheel } from "swiper/modules";
 import type { Swiper as SwiperInstance } from "swiper";
 import "swiper/css";
 
@@ -80,8 +80,6 @@ export default function Products() {
     () => true,
     () => false
   );
-  const prevBtnRef = useRef<HTMLButtonElement>(null);
-  const nextBtnRef = useRef<HTMLButtonElement>(null);
   const swiperRef = useRef<SwiperInstance | null>(null);
 
   const syncStaggerWave = useCallback(
@@ -147,20 +145,20 @@ export default function Products() {
             </p>
 
             {/* Prev/Next Controllers + View All CTA */}
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:flex-wrap sm:justify-start sm:gap-3">
               <div
-                className="flex items-center gap-2"
+                className="flex items-center gap-1.5 sm:gap-2"
                 role="group"
                 aria-label="Product carousel navigation"
               >
                 <button
-                  ref={prevBtnRef}
                   type="button"
+                  onClick={() => swiperRef.current?.slidePrev()}
                   aria-label="Previous product"
-                  className="flex h-10 w-10 items-center justify-center border border-white/15 bg-[#0d111d] text-zinc-200 transition-all duration-200 hover:border-[#dc2626] hover:bg-[#141a2b] hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38bdf8]"
+                  className="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center border border-white/15 bg-[#0d111d] text-zinc-200 transition-all duration-200 hover:border-[#dc2626] hover:bg-[#141a2b] hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38bdf8]"
                 >
                   <svg
-                    className="h-4 w-4"
+                    className="h-3.5 w-3.5 sm:h-4 sm:w-4"
                     viewBox="0 0 16 16"
                     fill="none"
                     stroke="currentColor"
@@ -172,13 +170,13 @@ export default function Products() {
                   </svg>
                 </button>
                 <button
-                  ref={nextBtnRef}
                   type="button"
+                  onClick={() => swiperRef.current?.slideNext()}
                   aria-label="Next product"
-                  className="flex h-10 w-10 items-center justify-center border border-white/15 bg-[#0d111d] text-zinc-200 transition-all duration-200 hover:border-[#dc2626] hover:bg-[#141a2b] hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38bdf8]"
+                  className="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center border border-white/15 bg-[#0d111d] text-zinc-200 transition-all duration-200 hover:border-[#dc2626] hover:bg-[#141a2b] hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38bdf8]"
                 >
                   <svg
-                    className="h-4 w-4"
+                    className="h-3.5 w-3.5 sm:h-4 sm:w-4"
                     viewBox="0 0 16 16"
                     fill="none"
                     stroke="currentColor"
@@ -193,12 +191,12 @@ export default function Products() {
 
               <Link
                 href="#products"
-                className="group inline-flex h-10 items-center gap-3 border border-white/15 border-l-2 border-l-[#dc2626] bg-[#0d111d] px-5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:border-white/30 hover:bg-[#141a2b]"
+                className="group inline-flex h-8 sm:h-10 items-center gap-2 sm:gap-3 border border-white/15 border-l-2 border-l-[#dc2626] bg-[#0d111d] px-3 sm:px-5 text-[9.5px] sm:text-[11px] font-semibold uppercase tracking-[0.1em] sm:tracking-[0.14em] text-white transition-colors hover:border-white/30 hover:bg-[#141a2b]"
               >
                 <span>VIEW ALL PRODUCTS</span>
-                <span className="inline-flex h-4 w-4 items-center justify-center rounded-xs bg-gradient-to-br from-white via-sky-200 to-sky-400 text-[#0c1626] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                <span className="inline-flex h-3.5 w-3.5 sm:h-4 sm:w-4 items-center justify-center rounded-xs bg-gradient-to-br from-white via-sky-200 to-sky-400 text-[#0c1626] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   <svg
-                    className="h-3 w-3"
+                    className="h-2.5 w-2.5 sm:h-3 sm:w-3"
                     viewBox="0 0 16 16"
                     fill="none"
                     stroke="currentColor"
@@ -219,7 +217,7 @@ export default function Products() {
         <div className="mt-12 lg:mt-14">
           {isClient ? (
             <Swiper
-              modules={[Autoplay, Mousewheel, Navigation]}
+              modules={[Autoplay, Mousewheel]}
               loop
               watchSlidesProgress
               grabCursor
@@ -239,16 +237,6 @@ export default function Products() {
               mousewheel={{
                 forceToAxis: true,
                 releaseOnEdges: true,
-              }}
-              navigation={{ enabled: true }}
-              onBeforeInit={(swiper) => {
-                if (
-                  swiper.params.navigation &&
-                  typeof swiper.params.navigation !== "boolean"
-                ) {
-                  swiper.params.navigation.prevEl = prevBtnRef.current;
-                  swiper.params.navigation.nextEl = nextBtnRef.current;
-                }
               }}
               onSwiper={(swiper) => {
                 swiperRef.current = swiper;

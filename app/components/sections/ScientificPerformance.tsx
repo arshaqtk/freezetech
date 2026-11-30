@@ -234,9 +234,9 @@ export default function ScientificPerformance() {
       {/* Sticky Stacked Cards Scroll Track (native sticky prevents pin jump) */}
       <div
         ref={trackWrapperRef}
-        className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 h-[320vh]"
+        className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 h-[260vh] sm:h-[320vh]"
       >
-        <div className="sticky top-6 h-[calc(100svh-48px)] min-h-[520px] max-h-[820px] w-full overflow-hidden rounded-lg bg-[#08101a] shadow-2xl">
+        <div className="sticky top-[10svh] h-[80svh] min-h-[420px] sm:top-6 sm:h-[calc(100svh-48px)] sm:min-h-[520px] max-h-[820px] w-full overflow-hidden rounded-lg bg-[#08101a] shadow-2xl">
           {SLIDES.map((slide, index) => (
             <div
               key={slide.id}
@@ -271,37 +271,37 @@ export default function ScientificPerformance() {
               {/* Centered Glass-style Content Card (no backdrop blur = no per-frame re-blur) */}
               <div
                 data-panel
-                className="relative z-10 w-full max-w-[520px] border border-white/25 bg-[#0f2230]/70 px-6 py-7 sm:px-8 sm:py-8 shadow-[0_8px_32px_rgba(0,0,0,0.35)]"
+                className="relative z-10 w-full max-w-[520px] border border-white/25 bg-[#0f2230]/70 px-4 py-5 sm:px-8 sm:py-8 shadow-[0_8px_32px_rgba(0,0,0,0.35)]"
               >
-                <div className="flex items-center justify-between gap-4">
-                  <h3 className="text-[14px] sm:text-[16px] font-bold uppercase tracking-[0.06em] text-[#e11d1d]">
+                <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+                  <h3 className="text-[13px] sm:text-[16px] font-bold uppercase tracking-[0.06em] text-[#e11d1d]">
                     {slide.title}
                   </h3>
-                  <span className="text-[9.5px] sm:text-[10px] font-normal uppercase tracking-[0.14em] text-zinc-200">
+                  <span className="text-[8.5px] sm:text-[10px] font-normal uppercase tracking-[0.14em] text-zinc-200">
                     {slide.tag}
                   </span>
                 </div>
 
-                <div className="my-3.5 h-px w-full bg-gradient-to-r from-[#e11d1d]/80 via-white/30 to-[#3898ff]/70" />
+                <div className="my-3 sm:my-3.5 h-px w-full bg-gradient-to-r from-[#e11d1d]/80 via-white/30 to-[#3898ff]/70" />
 
-                <p className="mx-auto max-w-[400px] text-center text-[12px] sm:text-[13px] leading-[1.65] text-zinc-100">
+                <p className="mx-auto max-w-[400px] text-center text-[11.5px] sm:text-[13px] leading-[1.6] sm:leading-[1.65] text-zinc-100">
                   {slide.description}
                 </p>
               </div>
 
               {/* Optional Bottom Stat Boxes (Slide 1) */}
               {slide.stats && (
-                <div className="relative z-10 mt-10 grid w-full max-w-[660px] grid-cols-1 gap-3 sm:grid-cols-3">
+                <div className="relative z-10 mt-5 sm:mt-10 grid w-full max-w-[660px] grid-cols-3 gap-2 sm:gap-3">
                   {slide.stats.map((stat) => (
                     <div
                       key={stat.label}
-                      className="flex flex-col items-center justify-center border border-white/15 bg-black/50 px-4 py-4 text-center"
+                      className="flex flex-col items-center justify-center border border-white/15 bg-black/50 px-2 py-2.5 sm:px-4 sm:py-4 text-center"
                     >
                       <StatIcon type={stat.icon} />
-                      <p className="mt-2 text-lg sm:text-xl font-bold text-[#e11d1d]">
+                      <p className="mt-1.5 sm:mt-2 text-sm sm:text-xl font-bold text-[#e11d1d]">
                         {stat.value}
                       </p>
-                      <p className="mt-0.5 text-[10.5px] text-zinc-200">
+                      <p className="mt-0.5 text-[9px] sm:text-[10.5px] leading-tight text-zinc-200">
                         {stat.label}
                       </p>
                     </div>
@@ -314,7 +314,7 @@ export default function ScientificPerformance() {
           {/* Persistent Right-Side White FreezeTech Logo */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute right-5 sm:right-10 lg:right-14 top-1/2 z-30 -translate-y-1/2"
+            className="pointer-events-none absolute right-2 sm:right-10 lg:right-14 top-1/2 z-30 -translate-y-1/2"
           >
             <Image
               src="/freezetech_white_logo.webp"
@@ -322,7 +322,7 @@ export default function ScientificPerformance() {
               width={44}
               height={320}
               unoptimized
-              className="h-[210px] sm:h-[260px] lg:h-[300px] w-auto object-contain drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]"
+              className="h-[140px] sm:h-[260px] lg:h-[300px] w-auto object-contain drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]"
             />
           </div>
         </div>

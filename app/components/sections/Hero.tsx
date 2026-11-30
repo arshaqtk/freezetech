@@ -112,9 +112,16 @@ export default function Hero() {
       gsap.set(videoEl, { scale: 1, force3D: true });
       const timelineLines = section.querySelectorAll("[data-timeline-line]");
 
+      const isMobile = () => window.innerWidth < 640;
+
       gsap.set(historyLayer, { opacity: 0, y: 0 });
       gsap.set(glob, { xPercent: 55, opacity: 0, force3D: true });
-      gsap.set(city, { yPercent: 60, opacity: 0, force3D: true });
+      gsap.set(city, {
+        xPercent: 0,
+        yPercent: isMobile() ? 25 : 60,
+        opacity: 0,
+        force3D: true,
+      });
       gsap.set(heading, { x: -48, opacity: 0, force3D: true });
       gsap.set(leftTimeline, { x: -160, scale: 0.9, opacity: 0, force3D: true });
       gsap.set(rightTimeline, { x: 160, scale: 0.9, opacity: 0, force3D: true });
@@ -190,7 +197,16 @@ export default function Hero() {
           "reveal"
         )
         .to(glob, { xPercent: -6, ease: "none", duration: 0.42 }, "reveal")
-        .to(city, { yPercent: -10, ease: "none", duration: 0.42 }, "reveal");
+        .to(
+          city,
+          {
+            xPercent: () => (isMobile() ? -22 : 0),
+            yPercent: () => (isMobile() ? 0 : -10),
+            ease: "none",
+            duration: 0.42,
+          },
+          "reveal"
+        );
     }, sectionRef);
 
     const handleRefresh = () => ScrollTrigger.refresh();
@@ -256,7 +272,7 @@ export default function Hero() {
         {/* Left-Side Red Atmospheric Gradient */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 top-[29px] -z-10 bg-[linear-gradient(90deg,rgba(153,27,27,0.62)_0%,rgba(127,29,29,0.28)_22%,rgba(69,10,10,0.08)_42%,transparent_62%)]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 top-[29px] -z-10 hidden sm:block bg-[linear-gradient(90deg,rgba(153,27,27,0.62)_0%,rgba(127,29,29,0.28)_22%,rgba(69,10,10,0.08)_42%,transparent_62%)]"
         />
 
         <Navbar />
