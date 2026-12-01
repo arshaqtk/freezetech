@@ -24,7 +24,13 @@ export default function Navbar() {
       </div>
 
       {/* Main Navigation Bar */}
-      <div className="w-full bg-transparent">
+      <div
+        className={`w-full transition-colors duration-200 ${
+          mobileOpen
+            ? "bg-[#0b0e14]/95 backdrop-blur-md lg:bg-transparent lg:backdrop-blur-none"
+            : "bg-transparent"
+        }`}
+      >
         <nav
           aria-label="Primary Navigation"
           className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-12"

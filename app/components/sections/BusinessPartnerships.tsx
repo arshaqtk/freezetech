@@ -1,5 +1,12 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const PARTNERSHIP_ITEMS = [
   {
@@ -28,8 +35,40 @@ const PARTNERSHIP_ITEMS = [
 ];
 
 export default function BusinessPartnerships() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add("(max-width: 639px)", () => {
+      const items = listRef.current?.querySelectorAll("[data-partnership-item]");
+      if (!items?.length) return;
+
+      items.forEach((item) => {
+        gsap.from(item, {
+          y: 36,
+          opacity: 0,
+          duration: 0.65,
+          ease: "power2.out",
+          force3D: true,
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: item,
+            start: "top 86%",
+            once: true,
+            invalidateOnRefresh: true,
+          },
+        });
+      });
+    });
+
+    return () => mm.revert();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       id="business-partnerships"
       className="relative z-30 -mt-8 w-full overflow-hidden rounded-t-4xl bg-[#f5f1ec] text-[#1f1f1f] shadow-[0_-16px_48px_rgba(0,0,0,0.3)]"
     >
@@ -89,10 +128,11 @@ export default function BusinessPartnerships() {
         </div>
 
         {/* Right Column: Full-Width Partnership Rows */}
-        <div className="flex flex-col">
+        <div ref={listRef} className="flex flex-col">
           {PARTNERSHIP_ITEMS.map((item, idx) => (
             <div
               key={idx}
+              data-partnership-item
               className={`group flex items-center justify-between gap-6 py-7 transition-colors ${
                 idx === 0 ? "pt-0" : ""
               } ${

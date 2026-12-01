@@ -54,10 +54,10 @@ export default function Footer() {
       </div>
 
       {/* Main Footer Content */}
-      <div className="relative z-10 mx-auto max-w-[1440px] px-6 pt-14 pb-8 sm:px-10 lg:px-14">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[1.5fr_0.9fr_0.9fr_1fr_1.45fr] lg:gap-8">
+      <div className="relative z-10 mx-auto max-w-[1440px] px-6 pt-10 pb-6 sm:pt-14 sm:pb-8 sm:px-10 lg:px-14">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-2 lg:grid-cols-[1.5fr_0.9fr_0.9fr_1fr_1.45fr] lg:gap-8">
           {/* Brand Column */}
-          <div>
+          <div className="col-span-2 md:col-span-1">
             <Link href="/" className="inline-flex flex-col items-start">
               <span className="inline-flex items-start text-[26px] font-bold uppercase tracking-[0.06em] text-white leading-none">
                 FREEZETECH
@@ -89,15 +89,17 @@ export default function Footer() {
             </p>
           </div>
 
+          {/* Navigation Columns (3-col row on mobile, transparent on lg) */}
+          <div className="col-span-2 grid grid-cols-3 gap-4 sm:gap-6 md:col-span-2 lg:contents">
           {/* Shop Column */}
           <div>
-            <h3 className="text-[11.5px] font-normal text-zinc-400">Shop</h3>
-            <ul className="mt-4 space-y-2.5">
+            <h3 className="text-[11px] sm:text-[11.5px] font-normal text-zinc-400">Shop</h3>
+            <ul className="mt-3 sm:mt-4 space-y-2 sm:space-y-2.5">
               {SHOP_LINKS.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-[12.5px] text-zinc-200 transition-colors hover:text-white"
+                    className="text-[11.5px] sm:text-[12.5px] text-zinc-200 transition-colors hover:text-white"
                   >
                     {link.label}
                   </Link>
@@ -108,13 +110,13 @@ export default function Footer() {
 
           {/* Explore Column */}
           <div>
-            <h3 className="text-[11.5px] font-normal text-zinc-400">Explore</h3>
-            <ul className="mt-4 space-y-2.5">
+            <h3 className="text-[11px] sm:text-[11.5px] font-normal text-zinc-400">Explore</h3>
+            <ul className="mt-3 sm:mt-4 space-y-2 sm:space-y-2.5">
               {EXPLORE_LINKS.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-[12.5px] text-zinc-200 transition-colors hover:text-white"
+                    className="text-[11.5px] sm:text-[12.5px] text-zinc-200 transition-colors hover:text-white"
                   >
                     {link.label}
                   </Link>
@@ -125,15 +127,15 @@ export default function Footer() {
 
           {/* Customer Support Column */}
           <div>
-            <h3 className="text-[11.5px] font-normal text-zinc-400">
+            <h3 className="text-[11px] sm:text-[11.5px] font-normal text-zinc-400">
               Customer Support
             </h3>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-3 sm:mt-4 space-y-2 sm:space-y-2.5">
               {SUPPORT_LINKS.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-[12.5px] text-zinc-200 transition-colors hover:text-white"
+                    className="text-[11.5px] sm:text-[12.5px] text-zinc-200 transition-colors hover:text-white"
                   >
                     {link.label}
                   </Link>
@@ -141,9 +143,10 @@ export default function Footer() {
               ))}
             </ul>
           </div>
+          </div>
 
           {/* Newsletter & Socials Column */}
-          <div>
+          <div className="col-span-2 md:col-span-1">
             <h3 className="text-[11.5px] font-medium text-[#5c8dd6]">
               Subscribe Our News Letter
             </h3>
@@ -157,7 +160,7 @@ export default function Footer() {
 
             <form
               onSubmit={handleSubscribe}
-              className="mt-4 flex h-10 w-full max-w-[300px]"
+              className="mt-4 flex h-10 w-full sm:max-w-[300px]"
             >
               <input
                 type="email"
@@ -257,7 +260,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Copyright & Spec Bar */}
-        <div className="mt-14 border-t border-white/15 pt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 sm:mt-14 border-t border-white/15 pt-5 flex flex-col gap-2 sm:gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[11px] text-zinc-400">
             © 2026 Tapclone | All rights reserved
           </p>

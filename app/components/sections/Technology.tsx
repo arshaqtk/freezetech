@@ -97,7 +97,7 @@ export default function Technology() {
       </div>
 
       {/* Middle Video Stage + Left-Side Feature Cards */}
-      <div className="relative flex min-h-[540px] sm:min-h-[640px] lg:min-h-[700px] w-full items-end overflow-hidden">
+      <div className="relative flex min-h-[460px] sm:min-h-[640px] lg:min-h-[700px] w-full items-end overflow-hidden">
         {/* Looping Background Video */}
         <video
           suppressHydrationWarning
@@ -122,27 +122,27 @@ export default function Technology() {
         />
 
         {/* Left-Side Feature Cards */}
-        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 pt-24 pb-8 sm:px-10 sm:pt-32 sm:pb-10 lg:px-14">
-          <div ref={cardsGroupRef} className="w-full space-y-3.5">
+        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 pt-16 pb-5 sm:px-10 sm:pt-32 sm:pb-10 lg:px-14">
+          <div ref={cardsGroupRef} className="w-full space-y-2 sm:space-y-3.5">
             {TECH_FEATURES.map((item, idx) => {
               const widthClass =
                 idx === 0
-                  ? "max-w-[460px]"
+                  ? "max-w-[290px] sm:max-w-[460px]"
                   : idx === 1
-                    ? "max-w-[415px]"
-                    : "max-w-[370px]";
+                    ? "max-w-[270px] sm:max-w-[415px]"
+                    : "max-w-[250px] sm:max-w-[370px]";
               return (
                 <div
                   key={item.title}
                   ref={(el) => {
                     cardRefs.current[idx] = el;
                   }}
-                  className={`will-change-transform w-full ${widthClass} border border-white/20 bg-[#0b1824]/40 px-5 py-4 backdrop-blur-md transition-colors duration-200 hover:border-[#b91c1c] hover:bg-[#b91c1c]/20`}
+                  className={`will-change-transform w-full ${widthClass} border border-white/20 bg-[#0b1824]/40 px-3.5 py-2.5 sm:px-5 sm:py-4 backdrop-blur-md transition-colors duration-200 hover:border-[#b91c1c] hover:bg-[#b91c1c]/20`}
                 >
-                  <h3 className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.1em] text-white">
+                  <h3 className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.1em] text-white">
                     {item.title}
                   </h3>
-                  <p className="mt-1.5 text-[12px] sm:text-[12.5px] leading-[1.55] text-zinc-200">
+                  <p className="mt-1 sm:mt-1.5 text-[10.5px] sm:text-[12.5px] leading-[1.4] sm:leading-[1.55] text-zinc-200">
                     {item.description}
                   </p>
                 </div>
