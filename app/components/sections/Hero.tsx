@@ -8,6 +8,7 @@ import Navbar from "../layout/Navbar";
 import HistoryAndTechnology from "./HistoryAndTechnology";
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 const STORY_PARAGRAPHS = [
   "In a world that grows warmer, comfort should never stand still.",
@@ -232,7 +233,7 @@ export default function Hero() {
     <section
       ref={sectionRef}
       data-hero-section
-      className="relative h-screen w-full overflow-hidden bg-[#f5f1ec]"
+      className="relative h-dvh sm:h-screen w-full overflow-hidden bg-[#f5f1ec]"
     >
       {/* Destination Layer: History & Technology (138vh tall so skyline reveals on scroll) */}
       <div

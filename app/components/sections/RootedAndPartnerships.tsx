@@ -13,7 +13,7 @@ export default function RootedAndPartnerships() {
   return (
     <section id="partnerships" className="relative w-full bg-[#060911]">
       {/* Persistent Sticky Mount Fuji Background */}
-      <div className="sticky top-0 z-0 h-screen w-full overflow-hidden">
+      <div className="sticky top-0 z-0 h-dvh sm:h-screen w-full overflow-hidden">
         <Image
           src="/root/fuji.jpg.png"
           alt="Mount Fuji at dusk"
@@ -32,7 +32,7 @@ export default function RootedAndPartnerships() {
       </div>
 
       {/* Layer 1: Initial Text Content (scrolls up over the persisted Mount Fuji bg) */}
-      <div className="relative z-10 -mt-[100vh] flex min-h-screen w-full items-center">
+      <div className="relative z-10 -mt-[100dvh] sm:-mt-[100vh] flex min-h-dvh sm:min-h-screen w-full items-center">
         <div className="mx-auto w-full max-w-[1440px] px-6 py-24 sm:px-10 lg:px-14">
           <div className="max-w-[680px]">
             <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-normal uppercase leading-[1.15] tracking-tight text-white">
