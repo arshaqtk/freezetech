@@ -13,6 +13,7 @@ ScrollTrigger.config({ ignoreMobileResize: true });
 interface PerformanceSlide {
   id: string;
   image: string;
+  mobileImage: string;
   title: string;
   tag: string;
   description: string;
@@ -27,6 +28,7 @@ const SLIDES: PerformanceSlide[] = [
   {
     id: "japan-technology",
     image: "/scientific_performance/p1.webp",
+    mobileImage: "/scientific_performance/p1-mob.jpg",
     title: "JAPAN TECHNOLOGY",
     tag: "TECHNOLOGY HERITAGE",
     description:
@@ -40,6 +42,7 @@ const SLIDES: PerformanceSlide[] = [
   {
     id: "moisture-activated-heritage",
     image: "/scientific_performance/p2.webp",
+    mobileImage: "/scientific_performance/p2-mob.jpg",
     title: "MOISTURE ACTIVATED",
     tag: "TECHNOLOGY HERITAGE",
     description:
@@ -48,6 +51,7 @@ const SLIDES: PerformanceSlide[] = [
   {
     id: "moisture-activated-cooling",
     image: "/scientific_performance/p3.webp",
+    mobileImage: "/scientific_performance/p3-mob.jpg",
     title: "MOISTURE ACTIVATED",
     tag: "TECHNOLOGY HERITAGE",
     description:
@@ -56,6 +60,7 @@ const SLIDES: PerformanceSlide[] = [
   {
     id: "airflow-enhanced",
     image: "/scientific_performance/p4.webp",
+    mobileImage: "/scientific_performance/p4-mob.jpg",
     title: "AIRFLOW ENHANCED",
     tag: "TECHNOLOGY HERITAGE",
     description:
@@ -236,7 +241,7 @@ export default function ScientificPerformance() {
         ref={trackWrapperRef}
         className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 h-[260vh] sm:h-[320vh]"
       >
-        <div className="sticky top-[10svh] h-[80svh] min-h-[420px] sm:top-6 sm:h-[calc(100svh-48px)] sm:min-h-[520px] max-h-[820px] w-full overflow-hidden rounded-lg bg-[#08101a] shadow-2xl">
+        <div className="sticky top-3 h-[calc(100svh-24px)] min-h-[520px] sm:top-6 sm:h-[calc(100svh-48px)] sm:min-h-[520px] sm:max-h-[820px] w-full overflow-hidden rounded-lg bg-[#08101a] shadow-2xl">
           {SLIDES.map((slide, index) => (
             <div
               key={slide.id}
@@ -246,7 +251,17 @@ export default function ScientificPerformance() {
               style={{ zIndex: index + 1, contain: "layout paint" }}
               className="transform-gpu will-change-transform absolute inset-0 flex flex-col items-center justify-center overflow-hidden px-5 sm:px-10"
             >
-              {/* Slide Background Image */}
+              {/* Slide Background Image (mobile portrait + desktop landscape) */}
+              <Image
+                src={slide.mobileImage}
+                alt={slide.title}
+                fill
+                unoptimized
+                sizes="100vw"
+                priority={index === 0}
+                loading={index === 0 ? undefined : "eager"}
+                className="object-cover object-center sm:hidden"
+              />
               <Image
                 src={slide.image}
                 alt={slide.title}
@@ -255,7 +270,7 @@ export default function ScientificPerformance() {
                 sizes="(max-width: 1440px) 100vw, 1440px"
                 priority={index === 0}
                 loading={index === 0 ? undefined : "eager"}
-                className="object-cover object-center"
+                className="hidden object-cover object-center sm:block"
               />
               <div
                 aria-hidden="true"
