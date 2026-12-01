@@ -132,10 +132,15 @@ export default function Hero() {
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: () => `+=${Math.max(3800, getScrollDistance() * 1.6 + 2400)}`,
+          end: () =>
+            `+=${
+              isMobile()
+                ? Math.max(1100, getScrollDistance() * 0.6 + 500)
+                : Math.max(3800, getScrollDistance() * 1.6 + 2400)
+            }`,
           pin: true,
           pinSpacing: true,
-          scrub: 0.4,
+          scrub: isMobile() ? 0.2 : 0.4,
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },
