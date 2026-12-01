@@ -253,7 +253,7 @@ export default function Hero() {
       <div
         ref={videoBoxRef}
         style={{ transform: "translateZ(0)" }}
-        className="pointer-events-none absolute left-0 top-[29px] z-30 h-[calc(100%-29px)] w-full overflow-hidden will-change-[clip-path]"
+        className="pointer-events-none absolute left-0 top-[22px] sm:top-[29px] z-30 h-[calc(100%-22px)] sm:h-[calc(100%-29px)] w-full overflow-hidden will-change-[clip-path]"
       >
         <video
           ref={videoElRef}
@@ -272,7 +272,7 @@ export default function Hero() {
       {/* Hero Foreground UI (Navbar, Tagline Strip, Scrollable Copy) */}
       <div
         ref={heroUiRef}
-        className="relative z-40 flex h-full w-full flex-col pt-[94px]"
+        className="relative z-40 flex h-full w-full flex-col pt-[76px] sm:pt-[94px]"
       >
         {/* Left-Side Red Atmospheric Gradient */}
         <div
@@ -283,11 +283,11 @@ export default function Hero() {
         <Navbar />
 
         {/* Sub-Navbar Tagline Strip */}
-        <div className="relative z-10 mt-2 w-full px-5 sm:px-8 lg:px-12">
+        <div className="relative z-10 mt-1 sm:mt-2 w-full px-4 sm:px-8 lg:px-12">
           <div className="mx-auto max-w-[1440px]">
             <div className="h-px w-full bg-gradient-to-r from-[#8c2323]/60 via-white/20 to-[#2563eb]/50" />
-            <div className="py-2.5 text-center">
-              <p className="text-[11px] sm:text-xs font-normal uppercase tracking-[0.22em] text-zinc-100">
+            <div className="py-2 sm:py-2.5 text-center">
+              <p className="text-[10px] sm:text-xs font-normal uppercase tracking-[0.2em] sm:tracking-[0.22em] text-zinc-100">
                 BEAT THE HEAT. KEEP YOUR EDGE
               </p>
             </div>

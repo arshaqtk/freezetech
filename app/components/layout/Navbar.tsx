@@ -17,8 +17,8 @@ export default function Navbar() {
   return (
     <header className="absolute inset-x-0 top-0 z-50 w-full select-none">
       {/* Top Announcement Bar */}
-      <div className="w-full bg-[#181c22] border-b border-white/[0.06] py-1.5 px-4 text-center">
-        <p className="text-[11px] font-normal tracking-[0.14em] text-[#d5dade] font-sans">
+      <div className="w-full bg-[#181c22] border-b border-white/[0.06] py-1 sm:py-1.5 px-4 text-center">
+        <p className="text-[10px] sm:text-[11px] font-normal tracking-[0.14em] text-[#d5dade] font-sans">
           20% offer on first order
         </p>
       </div>
@@ -33,7 +33,7 @@ export default function Navbar() {
       >
         <nav
           aria-label="Primary Navigation"
-          className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-12"
+          className="mx-auto flex h-13 sm:h-16 max-w-[1440px] items-center justify-between px-4 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-12"
         >
           {/* Mobile Menu Toggle (< lg) */}
           <div className="flex items-center lg:hidden">
@@ -42,7 +42,7 @@ export default function Navbar() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-white/15 text-zinc-200 transition-colors hover:border-white/35 hover:text-white"
+              className="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-sm border border-white/15 text-zinc-200 transition-colors hover:border-white/35 hover:text-white"
             >
               {mobileOpen ? (
                 <svg
@@ -90,16 +90,16 @@ export default function Navbar() {
             className="group flex flex-col items-center justify-self-center"
             aria-label="FREEZETECH Home"
           >
-            <span className="relative inline-flex items-start text-[19px] sm:text-[22px] font-bold uppercase tracking-[0.06em] text-white leading-none">
+            <span className="relative inline-flex items-start text-[16px] sm:text-[22px] font-bold uppercase tracking-[0.06em] text-white leading-none">
               FREEZETECH
-              <sup className="ml-0.5 -mt-0.5 text-[8px] font-semibold tracking-normal text-zinc-300">
+              <sup className="ml-0.5 -mt-0.5 text-[7px] sm:text-[8px] font-semibold tracking-normal text-zinc-300">
                 ™
               </sup>
             </span>
             {/* Thermal Gradient Bar Image */}
             <span
               aria-hidden="true"
-              className="mt-1 flex h-[8px] w-[86px] items-center justify-center overflow-hidden"
+              className="mt-0.5 sm:mt-1 flex h-[6px] sm:h-[8px] w-[72px] sm:w-[86px] items-center justify-center overflow-hidden"
             >
               <Image
                 src="/freezetech_white_logo.webp"
@@ -153,10 +153,10 @@ export default function Navbar() {
             <button
               type="button"
               aria-label="Shopping bag"
-              className="ml-4 sm:ml-5 flex h-9 w-9 items-center justify-center border border-[#dc2626] bg-[#dc2626]/[0.06] text-[#ef2323] transition-colors duration-200 hover:border-[#ff3b3b] hover:bg-[#dc2626]/15 hover:text-[#ff4747]"
+              className="ml-4 sm:ml-5 flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center border border-[#dc2626] bg-[#dc2626]/[0.06] text-[#ef2323] transition-colors duration-200 hover:border-[#ff3b3b] hover:bg-[#dc2626]/15 hover:text-[#ff4747]"
             >
               <svg
-                className="h-[17px] w-[17px]"
+                className="h-[15px] w-[15px] sm:h-[17px] sm:w-[17px]"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"

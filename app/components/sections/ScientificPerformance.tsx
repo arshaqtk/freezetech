@@ -241,7 +241,7 @@ export default function ScientificPerformance() {
         ref={trackWrapperRef}
         className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 h-[260vh] sm:h-[320vh]"
       >
-        <div className="sticky top-3 h-[calc(100svh-24px)] min-h-[520px] sm:top-6 sm:h-[calc(100svh-48px)] sm:min-h-[520px] sm:max-h-[820px] w-full overflow-hidden rounded-lg bg-[#08101a] shadow-2xl">
+        <div className="sticky top-3 h-[calc(100dvh-24px)] min-h-[520px] sm:top-6 sm:h-[calc(100svh-48px)] sm:min-h-[520px] sm:max-h-[820px] w-full overflow-hidden rounded-lg bg-[#08101a] shadow-2xl">
           {SLIDES.map((slide, index) => (
             <div
               key={slide.id}
