@@ -153,7 +153,7 @@ export default function Navbar() {
             <button
               type="button"
               aria-label="Shopping bag"
-              className="ml-4 sm:ml-5 flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center border border-[#dc2626] bg-[#dc2626]/[0.06] text-[#ef2323] transition-colors duration-200 hover:border-[#ff3b3b] hover:bg-[#dc2626]/15 hover:text-[#ff4747]"
+              className="ml-4 sm:ml-5 flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center border border-[#dc2626] bg-[#dc2626]/6 text-[#ef2323] transition-colors duration-200 hover:border-[#ff3b3b] hover:bg-[#dc2626]/15 hover:text-[#ff4747]"
             >
               <svg
                 className="h-3.75 w-3.75 sm:h-4.25 sm:w-4.25"
