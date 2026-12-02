@@ -5,7 +5,6 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { getMobileScroller, isMobileViewport } from "../../lib/mobileScroll";
 
 gsap.registerPlugin(ScrollTrigger);
 // Stops iOS address-bar show/hide from re-calculating the trigger mid-scroll
@@ -129,16 +128,14 @@ export default function ScientificPerformance() {
       img.decode?.().catch(() => {});
     });
 
-    // --- Smooth wheel scrolling (Lenis) wired into ScrollTrigger (desktop/tablet) ---
-    let lenis: Lenis | null = null;
-    let tick: ((time: number) => void) | null = null;
-    if (!isMobileViewport()) {
-      lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
-      lenis.on("scroll", ScrollTrigger.update);
-      tick = (time: number) => lenis?.raf(time * 1000);
-      gsap.ticker.add(tick);
-      gsap.ticker.lagSmoothing(0);
-    }
+    // --- Smooth wheel scrolling (Lenis) wired into ScrollTrigger ---
+    // If you already run Lenis globally, delete this block and the cleanup
+    // lines for it, and wire your global instance to ScrollTrigger instead.
+    const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+    lenis.on("scroll", ScrollTrigger.update);
+    const tick = (time: number) => lenis.raf(time * 1000);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
 
     const ctx = gsap.context(() => {
       const cards = cardRefs.current.filter(
@@ -160,7 +157,6 @@ export default function ScientificPerformance() {
         defaults: { ease: "none" },
         scrollTrigger: {
           trigger: wrapper,
-          scroller: getMobileScroller(),
           start: "top 24px",
           end: "bottom bottom",
           scrub: 1,
@@ -188,8 +184,8 @@ export default function ScientificPerformance() {
     }, trackWrapperRef);
 
     return () => {
-      if (tick) gsap.ticker.remove(tick);
-      lenis?.destroy();
+      gsap.ticker.remove(tick);
+      lenis.destroy();
       ctx.revert();
     };
   }, []);

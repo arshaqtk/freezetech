@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { getMobileScroller } from "../../lib/mobileScroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -61,7 +60,6 @@ export default function Technology() {
         force3D: true,
         scrollTrigger: {
           trigger: group,
-          scroller: getMobileScroller(),
           start: "top 82%",
           once: true,
         },

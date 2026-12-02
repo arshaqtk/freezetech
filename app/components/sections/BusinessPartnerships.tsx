@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { getMobileScroller } from "../../lib/mobileScroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -56,7 +55,6 @@ export default function BusinessPartnerships() {
           clearProps: "transform",
           scrollTrigger: {
             trigger: item,
-            scroller: getMobileScroller(),
             start: "top 86%",
             once: true,
             invalidateOnRefresh: true,

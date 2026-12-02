@@ -31,13 +31,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-[#f5f0eb] text-white font-mono">
         <LoadingScreen />
-        <div
-          id="mobile-scroll-root"
-          className="h-dvh w-full overflow-y-auto overflow-x-clip overscroll-y-contain sm:h-auto sm:overflow-visible"
-        >
-          {children}
-          <Footer />
-        </div>
+        {children}
+        <Footer />
       </body>
     </html>
   );

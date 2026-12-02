@@ -6,7 +6,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import Navbar from "../layout/Navbar";
 import HistoryAndTechnology from "./HistoryAndTechnology";
-import { getMobileScroller, isMobileViewport } from "../../lib/mobileScroll";
 
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -37,7 +36,7 @@ export default function Hero() {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (prefersReducedMotion || isMobileViewport()) return;
+    if (prefersReducedMotion) return;
 
     const lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
     lenis.on("scroll", ScrollTrigger.update);
@@ -133,7 +132,6 @@ export default function Hero() {
         defaults: { force3D: true },
         scrollTrigger: {
           trigger: section,
-          scroller: getMobileScroller(),
           start: "top top",
           end: () =>
             `+=${
@@ -142,7 +140,6 @@ export default function Hero() {
                 : Math.max(3800, getScrollDistance() * 1.6 + 2400)
             }`,
           pin: true,
-          pinType: isMobile() ? "transform" : "fixed",
           pinSpacing: true,
           scrub: isMobile() ? 0.2 : 0.4,
           anticipatePin: 1,
