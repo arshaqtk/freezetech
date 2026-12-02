@@ -89,9 +89,9 @@ export default function Hero() {
     ).matches;
     if (prefersReducedMotion) return;
 
-    const ctx = gsap.context(() => {
-      const isMobile = () => window.innerWidth < 640;
+    const mm = gsap.matchMedia();
 
+    const setupHeroTimeline = (isMobileMode: boolean) => {
       const getScrollDistance = () =>
         Math.max(0, track.scrollHeight - mask.clientHeight);
 
@@ -106,7 +106,7 @@ export default function Hero() {
       };
 
       const getHistoryScroll = () =>
-        isMobile()
+        isMobileMode
           ? 0
           : Math.max(0, historyLayer.scrollHeight - section.clientHeight);
 
@@ -121,7 +121,7 @@ export default function Hero() {
       gsap.set(glob, { xPercent: 55, opacity: 0, force3D: true });
       gsap.set(city, {
         xPercent: 0,
-        yPercent: isMobile() ? 25 : 60,
+        yPercent: isMobileMode ? 25 : 60,
         opacity: 0,
         force3D: true,
       });
@@ -132,21 +132,24 @@ export default function Hero() {
 
       const tl = gsap.timeline({
         defaults: { force3D: true },
-        scrollTrigger: {
-          trigger: section,
-          start: "top top",
-          end: () =>
-            `+=${
-              isMobile()
-                ? Math.max(1100, getScrollDistance() * 0.6 + 500)
-                : Math.max(3800, getScrollDistance() * 1.6 + 2400)
-            }`,
-          pin: true,
-          pinSpacing: true,
-          scrub: isMobile() ? 0.2 : 0.4,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-        },
+        scrollTrigger: isMobileMode
+          ? {
+              trigger: section,
+              start: "top top",
+              end: "bottom bottom",
+              scrub: 0.2,
+              invalidateOnRefresh: true,
+            }
+          : {
+              trigger: section,
+              start: "top top",
+              end: () => `+=${Math.max(3800, getScrollDistance() * 1.6 + 2400)}`,
+              pin: true,
+              pinSpacing: true,
+              scrub: 0.4,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+            },
       });
 
       // Phase 1: story text scrolls up
@@ -208,14 +211,17 @@ export default function Hero() {
         .to(
           city,
           {
-            xPercent: () => (isMobile() ? -22 : 0),
-            yPercent: () => (isMobile() ? 0 : -10),
+            xPercent: isMobileMode ? -22 : 0,
+            yPercent: isMobileMode ? 0 : -10,
             ease: "none",
             duration: 0.42,
           },
           "reveal"
         );
-    }, sectionRef);
+    };
+
+    mm.add("(max-width: 639px)", () => setupHeroTimeline(true));
+    mm.add("(min-width: 640px)", () => setupHeroTimeline(false));
 
     const handleRefresh = () => ScrollTrigger.refresh();
     videoEl.play().catch(() => {});
@@ -227,7 +233,7 @@ export default function Hero() {
     return () => {
       window.removeEventListener("load", handleRefresh);
       videoEl.removeEventListener("loadeddata", handleRefresh);
-      ctx.revert();
+      mm.revert();
     };
   }, []);
 
@@ -235,12 +241,13 @@ export default function Hero() {
     <section
       ref={sectionRef}
       data-hero-section
-      className="relative h-dvh sm:h-screen w-full overflow-hidden bg-[#f5f1ec]"
+      className="relative h-[calc(100dvh+1100px)] sm:h-screen w-full overflow-x-clip sm:overflow-hidden bg-[#f5f1ec]"
     >
+      <div className="sticky top-0 h-dvh w-full overflow-hidden sm:relative sm:h-screen">
       {/* Destination Layer: History & Technology (138vh tall so skyline reveals on scroll) */}
       <div
         ref={historyLayerRef}
-        className="absolute inset-x-0 top-0 z-10 will-change-transform"
+        className="absolute inset-x-0 top-0 z-10 h-full sm:h-auto will-change-transform"
       >
         <HistoryAndTechnology
           videoSlotRef={videoSlotRef}
@@ -320,6 +327,7 @@ export default function Hero() {
             </div>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

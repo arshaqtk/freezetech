@@ -26,7 +26,7 @@ export default function HistoryAndTechnology({
     <div
       ref={containerRef}
       id="history"
-      className="relative flex min-h-dvh sm:min-h-[138vh] w-full flex-col justify-between overflow-hidden bg-[#f5f1ec] text-[#1f1f1f]"
+      className="relative flex min-h-full sm:min-h-[138vh] w-full flex-col justify-between overflow-hidden bg-[#f5f1ec] text-[#1f1f1f]"
     >
       {/* Right-Side Globe Background */}
       <div
@@ -77,7 +77,7 @@ export default function HistoryAndTechnology({
       </div>
 
       {/* Upper Viewport (100vh): Large Title + 2025 — [Video] — 2026 */}
-      <div className="relative z-20 flex h-dvh sm:h-screen w-full flex-col">
+      <div className="relative z-20 flex h-full sm:h-screen w-full flex-col">
         {/* Top-Left Editorial Copy */}
         <div className="mx-auto w-full max-w-360 px-6 pt-8 sm:px-10 sm:pt-12 lg:px-14">
           <div ref={headingRef} className="max-w-110">
