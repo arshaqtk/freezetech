@@ -99,7 +99,7 @@ export default function Navbar() {
             {/* Thermal Gradient Bar Image */}
             <span
               aria-hidden="true"
-              className="mt-0.5 sm:mt-1 flex h-[6px] sm:h-[8px] w-[72px] sm:w-[86px] items-center justify-center overflow-hidden"
+              className="mt-0.5 sm:mt-1 flex h-1.5 sm:h-2 w-18 sm:w-21.5 items-center justify-center overflow-hidden"
             >
               <Image
                 src="/freezetech_white_logo.webp"
@@ -107,7 +107,7 @@ export default function Navbar() {
                 width={191}
                 height={2416}
                 unoptimized
-                className="h-[110px] w-auto -rotate-90 object-contain -translate-x-2"
+                className="h-27.5 w-auto -rotate-90 object-contain -translate-x-2"
               />
             </span>
           </Link>
@@ -156,7 +156,7 @@ export default function Navbar() {
               className="ml-4 sm:ml-5 flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center border border-[#dc2626] bg-[#dc2626]/[0.06] text-[#ef2323] transition-colors duration-200 hover:border-[#ff3b3b] hover:bg-[#dc2626]/15 hover:text-[#ff4747]"
             >
               <svg
-                className="h-[15px] w-[15px] sm:h-[17px] sm:w-[17px]"
+                className="h-3.75 w-3.75 sm:h-4.25 sm:w-4.25"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
