@@ -33,7 +33,7 @@ export default function Navbar() {
       >
         <nav
           aria-label="Primary Navigation"
-          className="mx-auto flex h-13 sm:h-16 max-w-[1440px] items-center justify-between px-4 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-12"
+          className="mx-auto flex h-13 sm:h-16 max-w-360 items-center justify-between px-4 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-12"
         >
           {/* Mobile Menu Toggle (< lg) */}
           <div className="flex items-center lg:hidden">
