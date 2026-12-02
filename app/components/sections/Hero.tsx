@@ -90,6 +90,8 @@ export default function Hero() {
     if (prefersReducedMotion) return;
 
     const ctx = gsap.context(() => {
+      const isMobile = () => window.innerWidth < 640;
+
       const getScrollDistance = () =>
         Math.max(0, track.scrollHeight - mask.clientHeight);
 
@@ -104,7 +106,9 @@ export default function Hero() {
       };
 
       const getHistoryScroll = () =>
-        Math.max(0, historyLayer.scrollHeight - section.clientHeight);
+        isMobile()
+          ? 0
+          : Math.max(0, historyLayer.scrollHeight - section.clientHeight);
 
       gsap.set(videoBox, {
         clipPath: "inset(0px 0px 0px 0px round 0px)",
@@ -112,8 +116,6 @@ export default function Hero() {
       });
       gsap.set(videoEl, { scale: 1, force3D: true });
       const timelineLines = section.querySelectorAll("[data-timeline-line]");
-
-      const isMobile = () => window.innerWidth < 640;
 
       gsap.set(historyLayer, { opacity: 0, y: 0 });
       gsap.set(glob, { xPercent: 55, opacity: 0, force3D: true });
