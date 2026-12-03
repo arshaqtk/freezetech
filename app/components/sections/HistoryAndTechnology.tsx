@@ -81,7 +81,7 @@ export default function HistoryAndTechnology({
         {/* Top-Left Editorial Copy */}
         <div className="mx-auto w-full max-w-360 px-6 pt-8 sm:px-10 sm:pt-12 lg:px-14">
           <div ref={headingRef} className="max-w-110">
-            <h2 className="text-[42px] sm:text-[54px] lg:text-[64px] font-normal leading-[1.04] tracking-tight text-[#222222]">
+            <h2 className="text-[42px] uppercase sm:text-[54px] lg:text-[64px] font-normal leading-[1.04] tracking-tight text-[#222222]">
               History &amp;
               <br />
               Technology

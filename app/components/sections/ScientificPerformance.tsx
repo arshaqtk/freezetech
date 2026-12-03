@@ -217,7 +217,7 @@ export default function ScientificPerformance() {
       {/* Top Header Row */}
       <div className="relative z-10 mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14 pb-10">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
-          <h2 className="text-4xl sm:text-5xl font-normal leading-[1.08] tracking-tight text-[#1e1e1e]">
+          <h2 className="text-4xl sm:text-5xl uppercase font-normal leading-[1.08] tracking-tight text-[#1e1e1e]">
             Scientific
             <br />
             performance

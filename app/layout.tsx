@@ -1,21 +1,51 @@
 import type { Metadata } from "next";
-import { Poppins, Roboto_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Footer from "./components/layout/Footer";
 import LoadingScreen from "./components/layout/LoadingScreen";
 
-const poppins = Poppins({
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
-  subsets: ["latin"],
+const abcFavoritSans = localFont({
+  src: [
+    {
+      path: "../public/ABC Favorit/ABCFavoritMono-Book.otf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../public/ABC Favorit/ABCFavorit-Bold.otf",
+      weight: "700",
+      style: "normal",
+    },
+  ],
   display: "swap",
-  variable: "--font-poppins",
+  variable: "--font-abc-favorit",
 });
 
-const robotoMono = Roboto_Mono({
-  weight: ["300", "400", "500", "600", "700"],
-  subsets: ["latin"],
+const abcFavoritMono = localFont({
+  src: [
+    {
+      path: "../public/ABC Favorit/ABCFavoritMono-Book.otf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../public/ABC Favorit/ABCFavoritMono-BookItalic.otf",
+      weight: "400",
+      style: "italic",
+    },
+    {
+      path: "../public/ABC Favorit/ABCFavoritMono-Bold.otf",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "../public/ABC Favorit/ABCFavoritMono-BoldItalic.otf",
+      weight: "700",
+      style: "italic",
+    },
+  ],
   display: "swap",
-  variable: "--font-roboto-mono",
+  variable: "--font-abc-favorit-mono",
 });
 
 export const metadata: Metadata = {
@@ -27,7 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${poppins.variable} ${robotoMono.variable} ${robotoMono.className} h-full antialiased`}
+      className={`${abcFavoritSans.variable} ${abcFavoritMono.variable} ${abcFavoritMono.className} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#f5f0eb] text-white font-mono">
         <LoadingScreen />

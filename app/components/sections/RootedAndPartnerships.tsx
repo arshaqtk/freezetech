@@ -1,7 +1,12 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const ROOT_TAGS = [
   "Japanese-developed textile innovation",
@@ -10,17 +15,61 @@ const ROOT_TAGS = [
 ];
 
 export default function RootedAndPartnerships() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const bgRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const bg = bgRef.current;
+    if (!section || !bg) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        bg,
+        { yPercent: 8 },
+        {
+          yPercent: -17,
+          ease: "none",
+          force3D: true,
+          scrollTrigger: {
+            trigger: section,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+            invalidateOnRefresh: true,
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section id="partnerships" className="relative w-full bg-[#060911]">
+    <section
+      ref={sectionRef}
+      id="partnerships"
+      className="relative w-full bg-[#060911]"
+    >
       {/* Persistent Sticky Mount Fuji Background */}
       <div className="sticky top-0 z-0 h-dvh sm:h-screen w-full overflow-hidden">
-        <Image
-          src="/root/fuji.jpg.png"
-          alt="Mount Fuji at dusk"
-          fill
-          unoptimized
-          className="object-cover object-center"
-        />
+        <div
+          ref={bgRef}
+          className="absolute inset-0 scale-[1.38] will-change-transform"
+        >
+          <Image
+            src="/root/fuji.jpg.png"
+            alt="Mount Fuji at dusk"
+            fill
+            unoptimized
+            className="object-cover object-center"
+          />
+        </div>
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 to-black/15"

@@ -80,7 +80,7 @@ export default function Technology() {
           <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
             <div>
               <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-normal leading-[1.08] tracking-tight text-white">
-                Technology
+                TECHNOLOGY
               </h2>
               <p className="mt-2.5 text-[11px] sm:text-xs font-normal uppercase tracking-[0.18em] text-zinc-300">
                 COOLING THAT WORKS WITH YOUR BODY

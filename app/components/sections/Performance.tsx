@@ -77,7 +77,7 @@ export default function Performance() {
       <div className="relative z-10 mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
         {/* Top Header Row */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <h2 className="text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.08] tracking-tight text-[#222222]">
+          <h2 className="text-4xl sm:text-5xl lg:text-[56px] uppercase font-normal leading-[1.08] tracking-tight text-[#222222]">
             Where performance
             <br />
             meets everyday life.

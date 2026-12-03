@@ -131,7 +131,7 @@ export default function Products() {
       <div className="mx-auto max-w-360 px-6 sm:px-10 lg:px-14">
         {/* Top Header Row */}
         <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
-          <h2 className=" font-mono text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.08] tracking-tight text-white">
+          <h2 className=" font-mono text-4xl uppercase sm:text-5xl lg:text-[56px] font-normal leading-[1.08] tracking-tight text-white">
             Engineered
             <br />
             for every move.

@@ -91,7 +91,7 @@ export default function BusinessPartnerships() {
         {/* Left Column */}
         <div className="flex flex-col justify-between">
           <div>
-            <h2 className="text-4xl sm:text-5xl font-normal leading-[1.08] tracking-tight text-[#222222]">
+            <h2 className="text-4xl uppercase sm:text-5xl font-normal leading-[1.08] tracking-tight text-[#222222]">
               Business
               <br />
               Partnerships
