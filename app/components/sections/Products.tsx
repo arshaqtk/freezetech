@@ -57,13 +57,13 @@ const PRODUCTS: ProductItem[] = [
   {
     id: "performance-accessories",
     badge: "KIT",
-    title: "PERFORMANCE ACCESSORIES",
+    title: "Fabric Cooling Mist",
     price: "₹1,499",
     description:
-      "Performance essentials: cooling towel, arm sleeves, and breathable cap.",
+      "Instant cooling, anywhere you need it. One spray of our menthol-based formula transforms any garment into a minty cooling layer — delivering a cooling sensation for 45 to 60 minutes at a time.",
     rating: "4.8",
     reviews: 178,
-    image: "/product/product-accessories.webp",
+    image: "/product/Cooling-spray.webp",
   },
 ];
 

@@ -34,15 +34,19 @@ const SLIDES: PerformanceSlide[] = [
     description:
       "Japanese-developed textile innovation, thoughtfully engineered to deliver advanced cooling performance and lasting everyday comfort.",
     stats: [
-      { icon: "droplet", value: "Up to 8.3 C", label: "Cooling difference" },
-      { icon: "snowflake", value: "UPF 40+", label: "uv Protection" },
+      { icon: "droplet", value: "15°F cooler", label: "Cooling difference" },
+      {
+        icon: "snowflake",
+        value: "UPF 35–50+",
+        label: "UV Protection (Black 50+ · White 35)",
+      },
       { icon: "globe", value: "50+", label: "Wash cycles tested" },
     ],
   },
   {
     id: "moisture-activated-heritage",
-    image: "/scientific_performance/p2.webp",
-    mobileImage: "/scientific_performance/p2-mob.jpg",
+    image: "/scientific_performance/performance.webp",
+    mobileImage: "/scientific_performance/performance_mob.webp",
     title: "MOISTURE ACTIVATED",
     tag: "TECHNOLOGY HERITAGE",
     description:
@@ -50,8 +54,8 @@ const SLIDES: PerformanceSlide[] = [
   },
   {
     id: "moisture-activated-cooling",
-    image: "/scientific_performance/p3.webp",
-    mobileImage: "/scientific_performance/p3-mob.jpg",
+    image: "/scientific_performance/High-Speed-Cyclist-in-Motion.webp",
+    mobileImage: "/scientific_performance/Rectangle.webp",
     title: "MOISTURE ACTIVATED",
     tag: "TECHNOLOGY HERITAGE",
     description:
