@@ -34,7 +34,11 @@ const SLIDES: PerformanceSlide[] = [
     description:
       "Japanese-developed textile innovation, thoughtfully engineered to deliver advanced cooling performance and lasting everyday comfort.",
     stats: [
-      { icon: "droplet", value: "15°F cooler", label: "Cooling difference" },
+      {
+        icon: "droplet",
+        value: "8.3°C cooler",
+        label: "Cooling difference (15°F)",
+      },
       {
         icon: "snowflake",
         value: "UPF 35–50+",

@@ -45,7 +45,7 @@ const PRODUCTS: ProductItem[] = [
   },
   {
     id: "cooling-arm-sleeves",
-    badge: "UPF 40+",
+    badge: "UPF 35–50+",
     title: "COOLING ARM SLEEVES",
     price: "₹899",
     description:

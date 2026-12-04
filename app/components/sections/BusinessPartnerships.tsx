@@ -75,7 +75,7 @@ export default function BusinessPartnerships() {
       {/* Subtle Right-Side Globe Background */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-0 z-0 w-[75%] max-w-[920px] select-none"
+        className="pointer-events-none absolute right-0 top-0 z-0 w-[75%] max-w-230 select-none"
       >
         <Image
           src="/performance/glob.webp"
@@ -83,11 +83,11 @@ export default function BusinessPartnerships() {
           width={920}
           height={820}
           unoptimized
-          className="h-auto w-full object-contain object-right-top opacity-45"
+          className="h-auto w-full object-contain object-top-right opacity-45"
         />
       </div>
 
-      <div className="relative z-10 mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-12 px-6 py-12 sm:px-10 sm:py-16 lg:grid-cols-[0.55fr_1.45fr] lg:gap-16 lg:px-14 lg:py-20">
+      <div className="relative z-10 mx-auto grid w-full max-w-360 grid-cols-1 gap-12 px-6 py-12 sm:px-10 sm:py-16 lg:grid-cols-[0.55fr_1.45fr] lg:gap-16 lg:px-14 lg:py-20">
         {/* Left Column */}
         <div className="flex flex-col justify-between">
           <div>
@@ -97,7 +97,7 @@ export default function BusinessPartnerships() {
               Partnerships
             </h2>
 
-            <p className="mt-5 max-w-[270px] text-[12.5px] sm:text-[13px] leading-[1.6] text-[#555555]">
+            <p className="mt-5 max-w-67.5 text-[12.5px] sm:text-[13px] leading-[1.6] text-[#555555]">
               Collaborate with FREEZETECH to bring advanced cooling textile
               solutions to your industry.
             </p>
@@ -109,7 +109,7 @@ export default function BusinessPartnerships() {
               className="group inline-flex items-center gap-3 border border-black/10 border-l-2 border-l-[#dc2626] bg-[#e6dfd7] px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#222222] transition-colors hover:bg-[#ddd4ca]"
             >
               <span>EXPLORE PARTNERSHIPS</span>
-              <span className="inline-flex h-4 w-4 items-center justify-center rounded-[2px] bg-gradient-to-br from-white via-sky-200 to-sky-400 text-[#0c1626] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+              <span className="inline-flex h-4 w-4 items-center justify-center rounded-xs bg-linear-to-br from-white via-sky-200 to-sky-400 text-[#0c1626] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                 <svg
                   className="h-3 w-3"
                   viewBox="0 0 16 16"
@@ -167,7 +167,7 @@ export default function BusinessPartnerships() {
               <Link
                 href="#contact"
                 aria-label={`Learn more about ${item.title}`}
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] bg-[#222222] text-white transition-transform duration-200 hover:scale-105 hover:bg-[#dc2626]"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xs bg-[#222222] text-white transition-transform duration-200 hover:scale-105 hover:bg-[#dc2626]"
               >
                 <svg
                   className="h-3.5 w-3.5"

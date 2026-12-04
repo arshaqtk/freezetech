@@ -102,7 +102,7 @@ export default function Technology() {
         <video
           suppressHydrationWarning
           className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
-          src="/videos/running.mp4"
+          src="/videos/running-2.mp4"
           autoPlay
           loop
           muted

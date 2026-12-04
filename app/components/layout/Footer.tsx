@@ -265,7 +265,7 @@ export default function Footer() {
             © 2026 Tapclone | All rights reserved
           </p>
           <p className="text-[10.5px] uppercase tracking-[0.06em] text-zinc-400">
-            8.3°C COOLING DIFFERENCE* &bull; UPF 40+ ON SPECIFIED PRODUCTS
+            8.3°C COOLING DIFFERENCE* &bull; UPF 50+ (BLACK) / UPF 35 (WHITE)
           </p>
         </div>
 
