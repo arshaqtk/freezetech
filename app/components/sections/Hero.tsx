@@ -298,7 +298,7 @@ export default function Hero() {
             <div className="h-px w-full bg-gradient-to-r from-[#8c2323]/60 via-white/20 to-[#2563eb]/50" />
             <div className="py-2 sm:py-2.5 text-center">
               <p className="text-[10px] sm:text-xs font-normal uppercase tracking-[0.2em] sm:tracking-[0.22em] text-zinc-100">
-                Engineered Cool.
+                Engineered Cool
               </p>
             </div>
             <div className="h-px w-full bg-gradient-to-r from-[#8c2323]/60 via-white/20 to-[#2563eb]/50" />
