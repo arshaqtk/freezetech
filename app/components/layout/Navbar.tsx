@@ -87,29 +87,18 @@ export default function Navbar() {
           {/* Center Brand Logo */}
           <Link
             href="/"
-            className="group flex flex-col items-center justify-self-center"
+            className="group flex items-center justify-self-center"
             aria-label="FREEZETECH Home"
           >
-            <span className="relative inline-flex items-start text-[16px] sm:text-[22px] font-bold uppercase tracking-[0.06em] text-white leading-none">
-              FREEZETECH
-              <sup className="ml-0.5 -mt-0.5 text-[7px] sm:text-[8px] font-semibold tracking-normal text-zinc-300">
-                ™
-              </sup>
-            </span>
-            {/* Thermal Gradient Bar Image */}
-            <span
-              aria-hidden="true"
-              className="mt-0.5 sm:mt-1 flex h-1.5 sm:h-2 w-18 sm:w-21.5 items-center justify-center overflow-hidden"
-            >
-              <Image
-                src="/freezetech_white_logo.webp"
-                alt=""
-                width={191}
-                height={2416}
-                unoptimized
-                className="h-27.5 w-auto -rotate-90 object-contain -translate-x-2"
-              />
-            </span>
+            <Image
+              src="/Freezetech_Logo.png"
+              alt="FREEZETECH"
+              width={2170}
+              height={725}
+              priority
+              unoptimized
+              className="h-8 sm:h-11 w-auto object-contain"
+            />
           </Link>
 
           {/* Right Actions */}

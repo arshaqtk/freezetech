@@ -87,7 +87,7 @@ export default function Technology() {
               </p>
             </div>
 
-            <p className="max-w-[430px] text-[12px] sm:text-[13px] leading-[1.65] text-zinc-300 lg:text-right">
+            <p className="max-w-[430px] text-[12px] sm:text-[13px] leading-[1.65] text-zinc-300">
               The textile technology offers a combination of functional benefits,
               designed to support comfort and performance. How Moisture-Wicking
               Actually Works | The Science, Simply Explained.

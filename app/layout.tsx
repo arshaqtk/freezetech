@@ -49,7 +49,7 @@ const abcFavoritMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "FREEZETECH — Engineered Cool.",
+  title: "FREEZETECH — Engineered to Cool.",
   description: "Thermal performance apparel engineered to beat the heat.",
 };
 

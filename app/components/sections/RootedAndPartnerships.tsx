@@ -138,7 +138,7 @@ export default function RootedAndPartnerships() {
         <video
           suppressHydrationWarning
           className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
-          src="/videos/running_2.mp4"
+          src="/videos/running_bottom.mp4"
           autoPlay
           loop
           muted

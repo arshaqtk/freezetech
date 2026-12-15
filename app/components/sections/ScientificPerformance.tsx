@@ -48,13 +48,13 @@ const SLIDES: PerformanceSlide[] = [
     ],
   },
   {
-    id: "moisture-activated-heritage",
+    id: "endothermic-cooling",
     image: "/scientific_performance/performance.webp",
     mobileImage: "/scientific_performance/performance_mob.webp",
-    title: "MOISTURE ACTIVATED",
+    title: "ENDOTHERMIC COOLING",
     tag: "TECHNOLOGY HERITAGE",
     description:
-      "Japanese-developed textile innovation, thoughtfully engineered to deliver advanced cooling performance and lasting everyday comfort.",
+      "The reaction absorbs heat from the skin, helping create a noticeable cooling sensation.",
   },
   {
     id: "moisture-activated-cooling",

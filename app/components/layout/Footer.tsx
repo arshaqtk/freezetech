@@ -58,26 +58,15 @@ export default function Footer() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-2 lg:grid-cols-[1.5fr_0.9fr_0.9fr_1fr_1.45fr] lg:gap-8">
           {/* Brand Column */}
           <div className="col-span-2 md:col-span-1">
-            <Link href="/" className="inline-flex flex-col items-start">
-              <span className="inline-flex items-start text-[26px] font-bold uppercase tracking-[0.06em] text-white leading-none">
-                FREEZETECH
-                <sup className="ml-0.5 mt-0.5 text-[9px] font-semibold tracking-normal text-zinc-300">
-                  ®
-                </sup>
-              </span>
-              <span
-                aria-hidden="true"
-                className="mt-2 flex h-[10px] w-[142px] items-center justify-center overflow-hidden"
-              >
-                <Image
-                  src="/freezetech_white_logo.webp"
-                  alt=""
-                  width={191}
-                  height={2416}
-                  unoptimized
-                  className="h-[180px] w-auto -rotate-90 object-contain -translate-x-3"
-                />
-              </span>
+            <Link href="/" className="inline-block" aria-label="FREEZETECH Home">
+              <Image
+                src="/Freezetech_Logo.png"
+                alt="FREEZETECH"
+                width={2170}
+                height={725}
+                unoptimized
+                className="h-11 sm:h-12 w-auto object-contain"
+              />
             </Link>
 
             <p className="mt-6 max-w-[235px] text-[12.5px] leading-[1.6] text-zinc-400">

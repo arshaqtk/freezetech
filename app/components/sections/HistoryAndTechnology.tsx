@@ -1,7 +1,9 @@
 "use client";
 
-import { RefObject } from "react";
+import { RefObject, useSyncExternalStore } from "react";
 import Image from "next/image";
+
+const emptySubscribe = () => () => {};
 
 interface HistoryAndTechnologyProps {
   containerRef?: RefObject<HTMLDivElement | null>;
@@ -22,6 +24,12 @@ export default function HistoryAndTechnology({
   leftTimelineRef,
   rightTimelineRef,
 }: HistoryAndTechnologyProps) {
+  const currentYear = useSyncExternalStore(
+    emptySubscribe,
+    () => new Date().getFullYear(),
+    () => 2026
+  );
+
   return (
     <div
       ref={containerRef}
@@ -54,7 +62,7 @@ export default function HistoryAndTechnology({
       >
         {/* Mobile city image (wider for horizontal drift) */}
         <Image
-          src="/history-technology/tokyo-city_mob.png"
+          src="/history-technology/tokyo_mob.png"
           alt=""
           width={1200}
           height={600}
@@ -65,7 +73,7 @@ export default function HistoryAndTechnology({
         />
         {/* Desktop city image (untouched) */}
         <Image
-          src="/history-technology/tokyo-city.webp"
+          src="/history-technology/tokio.png"
           alt=""
           width={1920}
           height={820}
@@ -76,7 +84,7 @@ export default function HistoryAndTechnology({
         />
       </div>
 
-      {/* Upper Viewport (100vh): Large Title + 2025 — [Video] — 2026 */}
+      {/* Upper Viewport (100vh): Large Title + 1997 — [Video] — Current Year */}
       <div className="relative z-20 flex h-full sm:h-screen w-full flex-col">
         {/* Top-Left Editorial Copy */}
         <div className="mx-auto w-full max-w-360 px-6 pt-8 sm:px-10 sm:pt-12 lg:px-14">
@@ -96,7 +104,7 @@ export default function HistoryAndTechnology({
           </div>
         </div>
 
-        {/* Center Timeline Row: 2025 — [Video Slot] — 2026 */}
+        {/* Center Timeline Row: 1997 — [Video Slot] — Current Year */}
         <div className="mx-auto flex w-full max-w-360 flex-1 items-start pt-6 justify-center px-3 sm:items-center sm:pt-0 sm:pb-4 sm:px-10 lg:px-14">
           <div className="flex w-full items-center justify-center gap-2 sm:gap-5">
             {/* Left Year + Stretching Red Line */}
@@ -105,7 +113,7 @@ export default function HistoryAndTechnology({
               className="flex min-w-0 flex-1 items-center gap-2 sm:gap-5"
             >
               <span className="shrink-0 text-[24px] font-medium sm:text-[84px] lg:text-[118px] xl:text-[134px] leading-none tracking-[-0.03em] text-[#d9261c]">
-                2025
+                1997
               </span>
               <span
                 aria-hidden="true"
@@ -120,7 +128,7 @@ export default function HistoryAndTechnology({
               className="h-47.5 w-36.25 shrink-0 sm:h-85 sm:w-67.5 lg:h-105 lg:w-82.5"
             />
 
-            {/* Right Stretching Red Line + Year */}
+            {/* Right Stretching Red Line + Auto-Updated Current Year */}
             <div
               ref={rightTimelineRef}
               className="flex min-w-0 flex-1 items-center gap-2 sm:gap-5"
@@ -131,7 +139,7 @@ export default function HistoryAndTechnology({
                 className="h-0.5 sm:h-0.75 flex-1 origin-left bg-[#d9261c]"
               />
               <span className="shrink-0 text-[24px] sm:text-[84px] lg:text-[118px] xl:text-[134px] font-medium leading-none tracking-[-0.03em] text-[#d9261c]">
-                2026
+                {currentYear}
               </span>
             </div>
           </div>

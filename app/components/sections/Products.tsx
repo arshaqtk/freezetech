@@ -54,17 +54,17 @@ const PRODUCTS: ProductItem[] = [
     reviews: 530,
     image: "/product/product-sleeves2.webp",
   },
-  {
-    id: "performance-accessories",
-    badge: "KIT",
-    title: "Fabric Cooling Mist",
-    price: "₹1,499",
-    description:
-      "Instant cooling, anywhere you need it. One spray of our menthol-based formula transforms any garment into a minty cooling layer — delivering a cooling sensation for 45 to 60 minutes at a time.",
-    rating: "4.8",
-    reviews: 178,
-    image: "/product/Cooling-spray.webp",
-  },
+  // {
+  //   id: "performance-accessories",
+  //   badge: "KIT",
+  //   title: "Fabric Cooling Mist",
+  //   price: "₹1,499",
+  //   description:
+  //     "Instant cooling, anywhere you need it. One spray of our menthol-based formula transforms any garment into a minty cooling layer — delivering a cooling sensation for 45 to 60 minutes at a time.",
+  //   rating: "4.8",
+  //   reviews: 178,
+  //   image: "/product/Cooling-spray.webp",
+  // },
 ];
 
 // 8 slides (even multiple) ensures Swiper loop + 4-up desktop view never shows gaps
