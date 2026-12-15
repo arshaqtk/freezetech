@@ -62,7 +62,7 @@ export default function HistoryAndTechnology({
       >
         {/* Mobile city image (wider for horizontal drift) */}
         <Image
-          src="/history-technology/tokyo_mob.png"
+          src="/history-technology/Tokyo_mob.png"
           alt=""
           width={1200}
           height={600}
