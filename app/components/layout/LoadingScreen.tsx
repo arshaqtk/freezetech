@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 
 /* ----------------------------- Settings ----------------------------- */
@@ -10,10 +11,6 @@ const SESSION_KEY = "freezetech:loaded";
 const MIN_DURATION = 2; // seconds the loader always stays on screen
 const MAX_WAIT = 12000; // ms, safety net so slow networks never hang
 const VIDEO_SETTLE_MS = 3000; // after "canplay", stop waiting for more buffer
-const TEMP_START = 24; // °C shown at 0%
-const TEMP_END = -18; // °C shown at 100%
-const WARM = "#e8542a";
-const COLD = "#8cc4f2";
 
 // Small text under the loader. Shown from `at` (% progress) until the next.
 const MESSAGES = [
@@ -47,11 +44,6 @@ const BAR_STOPS: [string, string][] = [
   ["1", "#417fc3"],
 ];
 
-const formatTemp = (t: number) => {
-  const n = Math.round(t);
-  return `${n < 0 ? "\u2212" : ""}${Math.abs(n)}°C`;
-};
-
 /* ----------------------------- Component ---------------------------- */
 
 export default function LoadingScreen() {
@@ -59,12 +51,10 @@ export default function LoadingScreen() {
 
   const overlayRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  const fillRef = useRef<HTMLSpanElement>(null);
+  const fillRef = useRef<HTMLDivElement>(null);
   const edgeRef = useRef<HTMLSpanElement>(null);
   const barRectRef = useRef<SVGRectElement>(null);
   const glowRectRef = useRef<SVGRectElement>(null);
-  const percentRef = useRef<HTMLSpanElement>(null);
-  const tempRef = useRef<HTMLSpanElement>(null);
   const statusRef = useRef<HTMLParagraphElement>(null);
   const warmGlowRef = useRef<HTMLDivElement>(null);
   const coldGlowRef = useRef<HTMLDivElement>(null);
@@ -77,8 +67,6 @@ export default function LoadingScreen() {
     const edge = edgeRef.current;
     const barRect = barRectRef.current;
     const glowRect = glowRectRef.current;
-    const percentEl = percentRef.current;
-    const tempEl = tempRef.current;
     const statusEl = statusRef.current;
     const warmGlow = warmGlowRef.current;
     const coldGlow = coldGlowRef.current;
@@ -91,8 +79,6 @@ export default function LoadingScreen() {
       !edge ||
       !barRect ||
       !glowRect ||
-      !percentEl ||
-      !tempEl ||
       !statusEl ||
       !warmGlow ||
       !coldGlow ||
@@ -184,12 +170,6 @@ export default function LoadingScreen() {
       const barWidth = String(ratio * BAR_W);
       barRect.setAttribute("width", barWidth);
       glowRect.setAttribute("width", barWidth);
-
-      percentEl.textContent = `${Math.round(p)}%`;
-      tempEl.textContent = formatTemp(
-        TEMP_START + (TEMP_END - TEMP_START) * ratio
-      );
-      tempEl.style.color = gsap.utils.interpolate(WARM, COLD, ratio);
 
       warmGlow.style.opacity = String(1 - ratio);
       coldGlow.style.opacity = String(0.25 + 0.75 * ratio);
@@ -398,31 +378,39 @@ export default function LoadingScreen() {
         ref={contentRef}
         className="relative z-10 flex w-fit flex-col items-stretch"
       >
-        {/* Wordmark: dim base, bright fill revealed left to right */}
-        <div className="relative text-[30px] sm:text-[44px] font-bold uppercase tracking-[0.08em] leading-none whitespace-nowrap">
-          <span className="text-white/15">
-            FREEZETECH
-            <sup className="ml-0.5 text-[11px] font-semibold tracking-normal">
-              ™
-            </sup>
-          </span>
+        {/* Brand logo: dim base, bright fill revealed left to right */}
+        <div className="relative w-[250px] sm:w-[340px]">
+          <Image
+            src="/Freezetech_Logo.png"
+            alt="FREEZETECH"
+            width={2170}
+            height={725}
+            priority
+            unoptimized
+            className="block h-auto w-full opacity-15"
+          />
 
-          <span
+          <div
             ref={fillRef}
             aria-hidden="true"
-            className="absolute inset-0 text-white [clip-path:inset(0_100%_0_0)]"
+            className="pointer-events-none absolute inset-0 [clip-path:inset(0_100%_0_0)]"
           >
-            FREEZETECH
-            <sup className="ml-0.5 text-[11px] font-semibold tracking-normal text-zinc-300">
-              ™
-            </sup>
-          </span>
+            <Image
+              src="/Freezetech_Logo.png"
+              alt=""
+              width={2170}
+              height={725}
+              priority
+              unoptimized
+              className="block h-auto w-full"
+            />
+          </div>
 
           {/* Leading edge of the fill */}
           <span
             ref={edgeRef}
             aria-hidden="true"
-            className="absolute -top-2 -bottom-2 left-0 w-px bg-gradient-to-b from-transparent via-[#7cc2ff] to-transparent opacity-0 shadow-[0_0_12px_2px_rgba(124,194,255,0.55)]"
+            className="absolute top-[15%] bottom-[15%] left-0 w-px bg-gradient-to-b from-transparent via-[#7cc2ff] to-transparent opacity-0 shadow-[0_0_12px_2px_rgba(124,194,255,0.55)]"
           />
         </div>
 
@@ -434,7 +422,7 @@ export default function LoadingScreen() {
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={0}
-          className="relative mt-5 w-full"
+          className="relative mt-2 w-full"
         >
           <svg
             viewBox={`0 0 ${BAR_W} ${BAR_H}`}
@@ -495,18 +483,6 @@ export default function LoadingScreen() {
               />
             </g>
           </svg>
-        </div>
-
-        {/* Readouts */}
-        <div className="mt-3 flex items-baseline justify-between font-mono text-[11px] tabular-nums text-zinc-400">
-          <span ref={percentRef}>0%</span>
-          <span
-            ref={tempRef}
-            className="min-w-[5ch] text-right"
-            style={{ color: WARM }}
-          >
-            {formatTemp(TEMP_START)}
-          </span>
         </div>
 
         {/* Small status text */}

@@ -4,23 +4,6 @@ import "./globals.css";
 import Footer from "./components/layout/Footer";
 import LoadingScreen from "./components/layout/LoadingScreen";
 
-const abcFavoritSans = localFont({
-  src: [
-    {
-      path: "../public/ABC Favorit/ABCFavoritMono-Book.otf",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../public/ABC Favorit/ABCFavorit-Bold.otf",
-      weight: "700",
-      style: "normal",
-    },
-  ],
-  display: "swap",
-  variable: "--font-abc-favorit",
-});
-
 const abcFavoritMono = localFont({
   src: [
     {
@@ -57,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${abcFavoritSans.variable} ${abcFavoritMono.variable} ${abcFavoritMono.className} h-full antialiased`}
+      className={`${abcFavoritMono.variable} ${abcFavoritMono.className} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#f5f0eb] text-white font-mono">
         <LoadingScreen />

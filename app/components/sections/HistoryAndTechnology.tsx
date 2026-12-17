@@ -84,7 +84,7 @@ export default function HistoryAndTechnology({
         />
       </div>
 
-      {/* Upper Viewport (100vh): Large Title + 1997 — [Video] — Current Year */}
+      {/* Upper Viewport (100vh): Large Title + 2017 — [Video] — Current Year */}
       <div className="relative z-20 flex h-full sm:h-screen w-full flex-col">
         {/* Top-Left Editorial Copy */}
         <div className="mx-auto w-full max-w-360 px-6 pt-8 sm:px-10 sm:pt-12 lg:px-14">
@@ -104,7 +104,7 @@ export default function HistoryAndTechnology({
           </div>
         </div>
 
-        {/* Center Timeline Row: 1997 — [Video Slot] — Current Year */}
+        {/* Center Timeline Row: 2017 — [Video Slot] — Current Year */}
         <div className="mx-auto flex w-full max-w-360 flex-1 items-start pt-6 justify-center px-3 sm:items-center sm:pt-0 sm:pb-4 sm:px-10 lg:px-14">
           <div className="flex w-full items-center justify-center gap-2 sm:gap-5">
             {/* Left Year + Stretching Red Line */}
@@ -113,7 +113,7 @@ export default function HistoryAndTechnology({
               className="flex min-w-0 flex-1 items-center gap-2 sm:gap-5"
             >
               <span className="shrink-0 text-[24px] font-medium sm:text-[84px] lg:text-[118px] xl:text-[134px] leading-none tracking-[-0.03em] text-[#d9261c]">
-                1997
+                2017
               </span>
               <span
                 aria-hidden="true"

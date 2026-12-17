@@ -8,7 +8,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-abc-favorit), sans-serif;
+  --font-sans: var(--font-abc-favorit-mono), monospace;
   --font-mono: var(--font-abc-favorit-mono), monospace;
 }
 

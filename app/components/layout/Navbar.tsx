@@ -18,7 +18,7 @@ export default function Navbar() {
     <header className="absolute inset-x-0 top-0 z-50 w-full select-none">
       {/* Top Announcement Bar */}
       <div className="w-full bg-[#181c22] border-b border-white/[0.06] py-1 sm:py-1.5 px-4 text-center">
-        <p className="text-[10px] sm:text-[11px] font-normal tracking-[0.14em] text-[#d5dade] font-sans">
+        <p className="text-[10px] sm:text-[11px] font-normal tracking-[0.14em] text-[#d5dade]">
           20% offer on first order
         </p>
       </div>
